@@ -1,29 +1,37 @@
-// aviso para colocar o jogo na tela inicial: só no celular, só fora do app e uma única vez
+// pedido para colocar o jogo na tela inicial: só no celular, só fora do app e uma única vez
 (() => {
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const android = /Android/.test(navigator.userAgent);
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const noApp = navigator.standalone || matchMedia('(display-mode:standalone)').matches;
-  let pedido = null, visto = false;
+  let visto = false;
   try { visto = !!localStorage.getItem('melpe-instalar'); } catch (e) { /* guia anônima */ }
-  if (noApp || visto || !(ios || android)) return;
+  if (noApp || visto || !(ios || /Android/.test(ua))) return;
   const e = i => document.getElementById(i);
-  const passos = l => e('insp').replaceChildren(...l.map(t => Object.assign(document.createElement('li'), { textContent: t })));
   const fecha = () => { e('instala').hidden = true; };
-  passos(ios
-    ? ['Abra esta página no Safari, se ainda não estiver nele.', 'Toque em Compartilhar. Se não achar, toque antes nos três pontinhos.', 'Escolha Adicionar à Tela de Início.', 'Abra o Melpe pelo ícone novo e conecte a planilha por lá.']
-    : ['Abra esta página no Chrome, se ainda não estiver nele.', 'Toque nos três pontinhos, no alto.', 'Escolha Adicionar à tela inicial ou Instalar app.', 'Abra o Melpe pelo ícone novo.']);
-  // no Android, o Chrome deixa instalar direto por um botão
-  addEventListener('beforeinstallprompt', v => {
-    v.preventDefault();
-    pedido = v;
-    e('insp').hidden = true;
-    e('insb').hidden = false;
-  });
+  let pedido = null;
+  const mostra = texto => {
+    e('inst').textContent = 'Adicione o Melpe à tela inicial';
+    e('insd').textContent = texto;
+    e('insb').textContent = pedido ? 'Adicionar' : 'Entendi';
+    e('insa').hidden = !!pedido;
+    e('insf').hidden = !pedido;
+    e('instala').hidden = false;
+    e('insc').focus({ preventScroll: true });
+    try { localStorage.setItem('melpe-instalar', '1'); } catch (x) { /* guia anônima */ }
+  };
+  // este botão abre o pedido do próprio Android; o iPhone não oferece isso para sites
   e('insb').onclick = async () => { const p = pedido; pedido = null; fecha(); if (p) await p.prompt(); };
-  if (ios) e('insf').textContent = 'Entendi';
   e('insf').onclick = fecha;
   addEventListener('keydown', v => { if (v.key === 'Escape') fecha(); });
-  try { localStorage.setItem('melpe-instalar', '1'); } catch (x) { /* guia anônima */ }
-  e('instala').hidden = false;
-  e('insf').focus({ preventScroll: true });
+  if (ios) {
+    mostra(/Safari\//.test(ua) ? 'Toque em Compartilhar e depois em Adicionar à Tela de Início.' : 'Abra esta página no Safari para poder adicionar.');
+    return;
+  }
+  const espera = setTimeout(() => mostra('Abra o menu do navegador e escolha Adicionar à tela inicial.'), 4000);
+  addEventListener('beforeinstallprompt', v => {
+    v.preventDefault();
+    clearTimeout(espera);
+    pedido = v;
+    mostra('Ele abre em tela cheia, como um app.');
+  });
 })();
