@@ -46,7 +46,7 @@ form label,label.t{font-weight:600}.card>label:not(.op),form>label:not(.op){disp
 .e{position:absolute;left:0;top:0;pointer-events:auto;text-align:center;white-space:nowrap;font-weight:600;line-height:1.1;color:#2a2252;transform-origin:0 0;will-change:transform}
 .e>span{display:block;transform:translateX(-50%);padding:0 6px 6px}.e.cima>span{transform:translate(-50%,-100%)}
 .e.t>span::before{content:'';display:block;width:6px;height:6px;margin:0 auto 2px;background:#ffd35c;transform:rotate(45deg)}
-.e small{display:none;font-weight:500;font-size:.86em;margin-top:3px}.e.g>span{font-size:1.2em}.perto .e small,.e.liga small{display:block}.perto .e br{display:none}
+.e small{display:none;font-weight:500;font-size:.86em;margin-top:3px}.e.g>span{font-size:1.2em}.perto .e small,.e.liga small{display:block}.perto .e>span>br{display:none}
 .e .bs{display:flex;gap:2px;width:96px;margin:4px auto 0}.e .bs b,.barra b{flex:1;height:5px;border-radius:3px;background:#fffc}.e .bs b.s,.barra b.s{background:var(--coral)}
 #cab{position:absolute;inset:0 0 auto;padding:calc(var(--st) + 12px) 0 26px;pointer-events:none;background:radial-gradient(circle at 50% calc(var(--st) + 48px),#fff6dc 0 50px,#fff6dc00 51px),linear-gradient(#ffc7ad,#ffc7ad00 calc(var(--st) + 46px)),radial-gradient(circle at 50% calc(var(--st) + 48px),#ffffff38 0 92px,#ffffff20 93px 134px,#fff0 135px),linear-gradient(#ffc7ad,#ffdcc0 78%,#ffdcc0 86%,#ffdcc000)}
 #cab>*{max-width:480px;margin-inline:auto;padding-inline:22px;pointer-events:auto}
