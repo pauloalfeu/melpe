@@ -25,8 +25,8 @@ function doGet() {
   return texto_('Melpe conectado. Cole este endereço no jogo, junto com a sua chave.');
 }
 
-// Muda quando este código muda. O jogo usa para saber se a planilha já aceita convites.
-var VERSAO = 2;
+// Muda quando este código muda. O jogo usa para saber o que a planilha já aceita.
+var VERSAO = 3;
 
 /** O jogo fala com a planilha por aqui. Sem a chave certa, nada é lido nem mudado. */
 function doPost(e) {
@@ -38,6 +38,8 @@ function doPost(e) {
     if (p.acao === 'carregar') return texto_(JSON.stringify({ ok: carregar_() }));
     if (p.acao === 'salvar') return texto_(JSON.stringify({ ok: salvar_(p.dados) }));
     if (p.acao === 'versao') return texto_(JSON.stringify({ ok: VERSAO }));
+    // só existe para quem colocou também o arquivo Notion.gs
+    if (p.acao === 'notion') return texto_(JSON.stringify(typeof notion_ === 'function' ? notion_(p.dados) : { erro: 'Falta ligar o Notion.', cod: 'semnotion' }));
     return texto_(JSON.stringify({ erro: 'Pedido desconhecido.' }));
   } catch (x) {
     return texto_(JSON.stringify({ erro: String(x && x.message || x) }));

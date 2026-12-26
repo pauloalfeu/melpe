@@ -168,6 +168,16 @@ A lista mora só na planilha de quem convidou. O convite leva o endereço dela e
 - **Completar a lista** paga a moeda para os dois, cada um no próprio histórico.
 - **Apagar o código da coluna `convite`** cancela o acesso.
 
+### Listas do Notion (opcional)
+
+A lista mora na página do Notion. A planilha guarda só `notion:código da página` na coluna `convite`.
+
+- **`planilha/Notion.gs` é um arquivo à parte.** Quem não usa Notion não precisa dele, nem da permissão extra do Google.
+- **A chave fica na propriedade `notion` do script.** O jogo pede para o Apps Script, e ele fala com o Notion.
+- **Títulos viram seções, e quadradinhos viram itens.** O link de dentro do item, ou logo abaixo dele, vira o link do item. O resto da página fica só no Notion.
+- **O código só lê e marca quadradinhos.** Ele não cria nem apaga nada.
+- **Com a lista aberta**, o app confere a página a cada 15 segundos. Se ela não mudou, gasta um pedido só, porque a última leitura fica guardada.
+
 ## 6. Segurança
 
 - **A planilha continua privada.** Quem acessa é o código, em nome da dona da conta.
