@@ -73,7 +73,8 @@ form label,label.t{font-weight:600}.card>label:not(.op),form>label:not(.op){disp
 /* fase */
 #fase .faixa h2{margin-top:12px}#nome.longo{font-size:26px}#why{margin:0 0 6px}
 .step{display:flex;gap:6px;align-items:center;border-top:1.5px solid #ecdce3;background:var(--papel)}.step:first-child{border-top:0}.step label{flex:1;display:flex;gap:13px;align-items:flex-start;padding:11px 0;overflow-wrap:anywhere;font-weight:500;line-height:1.32;cursor:pointer}.step :checked+span{color:var(--soft);text-decoration:line-through}
-.alca,.tira{flex:none;width:44px;height:48px;display:grid;place-items:center;color:#8d7bb0}.alca{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.arr [data-r]{transition:transform .16s}.arr .leva{position:relative;z-index:3;transition:none;cursor:grabbing;background:#ffeab8;border-radius:12px;box-shadow:0 4px 0 #dfb86f}
+.step>.lixa{width:42px;margin-right:-8px}.desf{flex:none;margin:-3px -8px -3px 2px;padding:7px 12px;border-radius:10px;background:#fff;color:#1b5a38;font-weight:600;font-size:15px}
+.alca,.tira,.lixa{flex:none;width:44px;height:48px;display:grid;place-items:center;color:#8d7bb0}.alca{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.arr [data-r]{transition:transform .16s}.arr .leva{position:relative;z-index:3;transition:none;cursor:grabbing;background:#ffeab8;border-radius:12px;box-shadow:0 4px 0 #dfb86f}
 .step .txt{flex:1;margin:8px 0;min-height:44px;font-size:16px}#fitem,.addl{display:flex;gap:12px;align-items:center;margin:14px 0 4px}#fitem input,.addl .txt{flex:1;width:auto}#fitem button,.addl button{flex:none}
 #fim{margin-top:14px}#refazer{margin:14px 0 4px}#mudar,#edita,#tirafase{margin:0 10px 14px 0}#fnome .main{margin-top:12px}#conta{margin:7px 0 0;font-size:15px;color:var(--soft)}
 #fase:not(.ed) :is(#fitem,#dica,#mudar,#tirafase,.alca){display:none}
