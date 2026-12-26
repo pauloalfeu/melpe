@@ -1,85 +1,279 @@
 <div align="center">
 
-<img src="jogar/icone-192.png" width="120" alt="Ícone do Melpe: o Perseu e a Mel na frente de uma ilha com um farol">
+<img src="jogar/icone-192.png" width="110" alt="Ícone do Melpe: o Perseu e a Mel na frente de uma ilha com um farol">
 
 # Melpe
 
-**Um mapa para os projetos que você quer tirar do papel.**
+**Um app de celular sem servidor próprio, com uma planilha do Google como banco de dados.**
 
-Cada projeto vira uma ilha, com fases curtinhas.<br>
-O Perseu e a Mel, dois gatos laranja, vão junto com você.
-
-[**Conhecer o Melpe**](https://pauloalfeu.github.io/melpe/) · [**Fazer a minha cópia**](https://pauloalfeu.github.io/melpe/tutorial/) · [**Abrir o jogo**](https://pauloalfeu.github.io/melpe/jogar/)
-
-</div>
+[**Conhecer**](https://pauloalfeu.github.io/melpe/) · [**Tutorial de cópia**](https://pauloalfeu.github.io/melpe/tutorial/) · [**Abrir o jogo**](https://pauloalfeu.github.io/melpe/jogar/)
 
 <br>
 
-<div align="center">
 <img src="pagina/mapa.png" width="23%" alt="O mapa, com uma ilha para cada projeto">
 <img src="pagina/trilha.png" width="23%" alt="As fases de um projeto, em uma montanha">
 <img src="pagina/treino.png" width="23%" alt="Um treino em slides, com os gatos fazendo o exercício">
 <img src="pagina/farol.png" width="23%" alt="O farol, com o tempo de foco correndo">
+
 </div>
 
 <br>
 
-## O que tem no jogo
+O Melpe transforma projetos pessoais em ilhas de um mapa, com fases curtas, moedas e dois gatos, o Perseu e a Mel.
 
-- 🏝️ **Ilhas para os projetos.** Cada uma tem uma montanha, com uma fase por vez e poucos passos.
-- 🌴 **Tarefas do dia a dia.** Compras, limpeza ou treino, em lista ou em slides animados. Terminou, é só reiniciar.
-- 🗼 **Farol do foco.** Escolha um tempo e comece. Na pausa, os gatos dormem.
-- 🪙 **Moedas e lojinha.** Cada fase concluída rende moedas para comprar roupinhas e brinquedos.
-- 🏆 **Missões do mês.** Elas recomeçam todo mês, e as moedas continuam com você.
-- 📓 **Diário de bordo.** Um bloco de notas rápido, separado por dia.
-- 📸 **Resumo em Stories.** O seu mês vira imagens prontas para postar. O texto do diário nunca aparece.
+Este README conta **como ele foi feito**: as tecnologias, a ordem do trabalho, as decisões e os limites. Ele também serve de **ponto de partida para outros apps pessoais** com a mesma base.
 
-## Seus dados ficam com você
+> **Só quer usar o jogo?** Vá direto para o [tutorial](https://pauloalfeu.github.io/melpe/tutorial/).
 
-Este repositório tem **só o jogo**: telas, desenhos e botões. Os seus projetos ficam em uma planilha na sua conta do Google.
+**Neste README**
+
+1. [Tecnologias](#1-tecnologias)
+2. [Como as partes conversam](#2-como-as-partes-conversam)
+3. [Como o app foi desenvolvido](#3-como-o-app-foi-desenvolvido)
+4. [A planilha como banco de dados](#4-a-planilha-como-banco-de-dados)
+5. [Como o jogo salva](#5-como-o-jogo-salva)
+6. [Segurança](#6-segurança)
+7. [Benefícios e para quais projetos serve](#7-benefícios-e-para-quais-projetos-serve)
+8. [Limitações](#8-limitações)
+9. [Lições que custaram tempo](#9-lições-que-custaram-tempo)
+10. [Começar outro projeto com esta base](#10-começar-outro-projeto-com-esta-base)
+11. [O que tem em cada pasta](#11-o-que-tem-em-cada-pasta)
+
+---
+
+## 1. Tecnologias
+
+| Parte | O que usamos | Por quê |
+| --- | --- | --- |
+| Telas | HTML, CSS e JavaScript puros, sem bibliotecas | Nada para instalar ou atualizar, e o app carrega poucos arquivos |
+| Desenhos | SVG e canvas gerados por código | Ficam nítidos em qualquer tela e mudam de cor, roupa e pose sem precisar de novas imagens |
+| Hospedagem | GitHub Pages | Grátis em repositório público, com HTTPS e endereço fixo |
+| App no celular | Web app, com `manifest.webmanifest` e ícones | Vai para a tela inicial e abre em tela cheia, sem loja de aplicativos |
+| API | Google Apps Script, publicado como App da Web | Lê e grava na planilha sem precisar de um servidor |
+| Banco de dados | Planilha do Google | Dá para ver, corrigir e fazer backup dos dados sem ferramenta especial |
+| Dados no aparelho | `localStorage` | Guarda a conexão e o que ainda não foi enviado |
+| Testes | Python com Playwright e uma planilha de mentira | Confere as telas e a gravação sem mexer nos dados reais |
+
+O jogo foi construído em conversas com o Claude: a pessoa decide, testa no iPhone e pede ajustes, e a IA escreve o código e roda os testes.
+
+## 2. Como as partes conversam
 
 ```mermaid
 flowchart LR
-    A["📱 O jogo<br>no seu celular"] -->|"endereço + chave"| B["⚙️ O código<br>da sua planilha"]
-    B --> C["📊 A sua planilha<br>no seu Google Drive"]
+    G["GitHub Pages<br>telas e desenhos"] -->|"entrega o app"| A["App no celular"]
+    A -->|"POST com a chave"| B["Apps Script<br>doPost"]
+    B -->|"lê e grava"| C["Planilha<br>da pessoa"]
+    A <-->|"conexão e fila"| D["localStorage"]
 ```
 
-O jogo não tem cadastro nem servidor próprio. A chave fica guardada só no seu aparelho e, sem ela, a planilha não responde.
+- **O app é igual para todo mundo.** Ele não traz nenhum dado de ninguém.
+- **Cada pessoa tem a própria planilha**, com o próprio endereço de Apps Script e a própria chave.
+- **Existem só dois pedidos:** `carregar`, que devolve todas as abas, e `salvar`, que recebe apenas o que mudou.
+
+O pedido é simples:
+
+```js
+fetch(enderecoDoAppsScript, {
+  method: 'POST',
+  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+  credentials: 'omit',
+  body: JSON.stringify({ chave, acao: 'salvar', dados })
+});
+```
+
+Dois detalhes importam aqui:
+- **`text/plain`** evita a consulta prévia do navegador (CORS), que o Apps Script não responde.
+- **`credentials: 'omit'`** evita erro em aparelhos com mais de uma conta do Google conectada.
+
+## 3. Como o app foi desenvolvido
+
+A ideia central foi **simular primeiro e ligar os dados depois**. As telas ficaram prontas, com dados de exemplo, antes de existir qualquer planilha.
+
+1. **Simulação das telas.** Um único arquivo HTML, com dados inventados dentro do código. Dava para abrir no celular, jogar e pedir mudanças na hora.
+2. **Escolha do visual.** O app começou em pixel art. Depois de comparar estilos lado a lado, ficou o mapa em blocos, e todas as telas passaram para ele.
+3. **Ajuste fino no uso real.** Botões, espaços, textos, avisos e animações, sempre testados no iPhone.
+4. **Modelo de dados.** Só com as telas decididas é que a planilha foi desenhada. Cada aba existe porque uma tela precisa dela.
+5. **Ligação com a planilha.** Uma camada separada traduz o estado do jogo para as abas e de volta. As telas quase não mudaram.
+6. **Teste com planilha de mentira.** Abrir, salvar, ficar sem internet, reabrir e conferir se tudo voltou igual.
+7. **Publicação.** A primeira versão era servida pelo próprio Apps Script. Ela funcionava, mas mostrava um aviso do Google ao abrir e não aceitava ícone. Por isso as telas foram para o GitHub Pages, e o Apps Script ficou só como API.
+8. **Versão para outras pessoas.** Os dados pessoais saíram do código, e entraram a planilha modelo, a tela de conectar e o tutorial.
+
+**Por que essa ordem funcionou**
+- Mudar de ideia é barato enquanto não há banco de dados.
+- A planilha nasce do que o app usa de verdade, sem colunas sobrando.
+- A pessoa vê algo funcionando desde o primeiro dia.
+
+**O cuidado que ela pede:** desde a simulação, manter os dados separados das telas. Se eles se misturam, ligar o banco depois vira reescrever o app.
+
+## 4. A planilha como banco de dados
+
+Cada aba é uma tabela, a primeira linha tem os nomes das colunas e cada linha tem um código que não muda.
+
+| Aba | Guarda | Como a linha é encontrada |
+| --- | --- | --- |
+| Projetos | As ilhas: nome, situação e lugar no mapa | `id` |
+| Fases | As fases de cada projeto | `id` |
+| Passos | Os passos de cada fase | `id` |
+| Links | Os links de cada projeto | `projeto` + `ordem` |
+| Tarefas | As ilhotas: listas e treinos | `id` |
+| Itens | Os itens de cada tarefa | `id` |
+| Perfil | Preferências, em pares de campo e valor | `campo` |
+| Lojinha | O que foi comprado e o que está em uso | `item` |
+| Moedas | Histórico de ganhos e gastos | `id` |
+| Dias | Dias jogados | `data` |
+| Focos | Focos concluídos | `id` |
+| Diário | Anotações | `id` |
+
+Regras que evitaram problemas:
+- **Colunas achadas pelo nome**, não pela posição. Dá para reordenar as colunas sem quebrar o app.
+- **O código da linha carrega o parentesco.** `p01f02s03` é o passo 3 da fase 2 do projeto 1.
+- **Saldo é a soma do histórico.** As moedas não são um número solto. Cada ganho tem um código próprio, como `fase:p02f01`, então o mesmo prêmio nunca entra duas vezes.
+- **Histórico não se apaga.** O código só deixa apagar linhas nas abas em que isso faz sentido.
+
+## 5. Como o jogo salva
+
+1. **Ao abrir**, o app pede todas as abas e guarda uma cópia de como a planilha está.
+2. **A cada 700 ms**, compara o estado do jogo com essa cópia.
+3. **Se algo mudou**, guarda a diferença no aparelho.
+4. **Depois de quase 1 segundo sem mudanças**, envia só os campos diferentes.
+5. **Quando a planilha confirma**, a fila é limpa. Se a internet cair, o app tenta de novo e, na próxima abertura, envia o que ficou.
+
+No Apps Script, `LockService` faz uma gravação por vez, para dois pedidos juntos não se atropelarem.
+
+As funções principais em `jogar/melpe.js`:
+
+| Função | O que faz |
+| --- | --- |
+| `tabelas()` | Transforma o estado do jogo em abas |
+| `poe(d)` | Transforma as abas em estado do jogo |
+| `mudou(antes, agora)` | Acha só o que é diferente |
+| `salvaP()` | Cuida da fila, da espera e do envio |
+| `conecta()` | Mostra a tela do endereço e da chave |
+
+Este é o pedaço mais reaproveitável do projeto, junto com o `planilha/Codigo.gs`.
+
+## 6. Segurança
+
+- **A planilha continua privada.** Quem acessa é o código, em nome da dona da conta.
+- **O endereço do Apps Script é público, mas não basta.** Sem a chave de 64 caracteres, ele não devolve nada.
+- **A chave não fica no código.** Ela mora nas propriedades do projeto no Apps Script e no aparelho da pessoa.
+- **O acesso é só à planilha do app**, por causa do `@OnlyCurrentDoc`.
+- **As funções internas terminam em `_`**, e a resposta é sempre texto, nunca uma página.
+- **Textos que começam com `=` são guardados como texto**, para ninguém criar fórmulas pelo app.
+- **A página só pode falar com o Google**, por uma regra de segurança (CSP) no HTML.
 
 > [!IMPORTANT]
-> Nunca coloque a sua chave aqui nem mande para alguém. Quem tem a chave consegue ler e mudar a sua planilha. Se ela vazar, rode a função `trocarChave` no Apps Script.
+> A chave funciona como uma senha única: quem tem o endereço e a chave lê e muda tudo. Nunca coloque a sua aqui, em prints ou em conversas. Se ela vazar, rode `trocarChave` no Apps Script.
 
-## Faça a sua cópia
+## 7. Benefícios e para quais projetos serve
 
-Não precisa saber programar. O [tutorial](https://pauloalfeu.github.io/melpe/tutorial/) mostra cada passo:
+**Benefícios**
+- **Custo zero** para uso pessoal, sem servidor nem banco para manter.
+- **Os dados são da pessoa**, abertos e fáceis de corrigir na mão.
+- **Atualizar é simples:** um envio ao GitHub muda o app de todos, sem mexer nos dados.
+- **Compartilhar também:** cada pessoa copia a planilha e tem a própria versão.
+- **Um código só** para iPhone, Android e computador.
 
-1. Copie a planilha modelo para a sua conta.
-2. Rode a função `minhaChave` e guarde a chave.
-3. Autorize o código a usar a sua planilha, se o Google pedir.
-4. Crie o seu endereço no Apps Script.
-5. Coloque o jogo na tela inicial do celular.
-6. Cole o endereço e a chave. Pronto!
+**Serve bem para**
+- Controle de hábitos, estudos, treinos, leituras ou gastos pessoais.
+- Mapas de progresso e trilhas de aprendizado, com etapas e marcos.
+- Listas, catálogos, coleções e diários.
+- Protótipos que precisam guardar dados de verdade para serem testados.
 
-<details>
-<summary><b>O que tem em cada pasta</b></summary>
+**Não serve para**
+- **Dados de pacientes ou de outras pessoas**, senhas e documentos. A proteção é uma chave única, sem contas, permissões ou registro de quem acessou.
+- Várias pessoas editando os mesmos dados ao mesmo tempo.
+- Muitos registros, buscas pesadas ou relatórios grandes.
+- Chat, tempo real ou avisos no celular.
+- Loja virtual ou serviço cobrado. O GitHub Pages [não permite esse uso](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
-<br>
+## 8. Limitações
+
+- **Velocidade.** O Apps Script responde mais devagar que um banco de dados comum. Por isso o app salva em segundo plano e não faz a pessoa esperar.
+- **Carrega tudo de uma vez.** É simples e serve para uma pessoa. Com milhares de linhas, seria preciso buscar por partes.
+- **Dois aparelhos ao mesmo tempo.** Vale a última gravação de cada campo. O app busca novidades ao voltar para a tela, mas não em tempo real.
+- **Sem internet, só parcialmente.** O que mudou fica guardado e vai depois, mas o app precisa de internet para abrir.
+- **Limites do Google.** Existem [cotas do Apps Script](https://developers.google.com/apps-script/guides/services/quotas), como 6 minutos por execução, e elas podem mudar.
+- **Instalação em seis passos.** Criar a chave e o endereço é a parte mais difícil para quem não é da área.
+- **O código da planilha não se atualiza sozinho.** O app muda para todos, mas cada cópia do `Codigo.gs` precisa ser trocada na mão.
+- **Sem recuperação automática.** Se a pessoa apagar algo, o caminho é o histórico de versões da planilha.
+- **Android ainda não testado em aparelho real**, só em simulação.
+
+## 9. Lições que custaram tempo
+
+**No iPhone**
+- O app da tela inicial **não divide dados com o Safari**. A pessoa precisa conectar pelo ícone.
+- Um site não consegue abrir o pedido de instalação no iPhone. No Android, o Chrome oferece o evento `beforeinstallprompt`.
+- A faixa do relógio **não acompanha a troca de cor** entre telas. Usar uma cor só nela e fazer cada tela nascer dessa cor resolveu.
+- Descontar o espaço da barra de baixo por inteiro (`safe-area-inset-bottom`) deixa um vão. Usamos no máximo 12 px.
+- A planilha aberta no celular não mostra o menu Extensões. O caminho que funciona é [script.google.com/home/my](https://script.google.com/home/my).
+
+**No Google**
+- Com duas contas conectadas, os links do Apps Script podem dar "não foi possível abrir o arquivo". Uma guia anônima resolve.
+- A planilha tenta adivinhar o tipo do que recebe: `25/12` vira data e `=1+1` vira conta. O apóstrofo na frente impede isso.
+- Mudar o código não muda o endereço publicado. É preciso criar uma **nova versão** na mesma implantação para manter o endereço.
+- Páginas servidas pelo Apps Script mostram um aviso do Google e não aceitam ícone próprio. Use o Apps Script só como API.
+
+**No trabalho**
+- Testar no aparelho real mostrou problemas que a simulação não mostrou, como o topo e a instalação.
+- Gravar a tela do celular foi o jeito mais rápido de fazer o tutorial e achar passos confusos.
+- Tirar os dados pessoais do código dá menos trabalho no começo. Deixe os exemplos separados desde a simulação.
+
+## 10. Começar outro projeto com esta base
+
+**A ordem sugerida**
+
+1. Escreva em uma frase o que o app faz e quem usa.
+2. Confira a lista de "não serve para". Se o projeto cair nela, escolha outra base.
+3. Liste as telas e monte a simulação com dados inventados.
+4. Use no celular e ajuste até gostar.
+5. Desenhe as abas a partir das telas.
+6. Adapte o `Codigo.gs`: as listas `CHAVE`, `DATAS`, `MARCAR` e `PODE_APAGAR` descrevem as abas. O resto quase não muda.
+7. Reescreva só `tabelas()` e `poe()` para o novo app. Reaproveite `mudou()`, `salvaP()` e a tela de conectar.
+8. Teste com uma planilha de mentira e depois com uma de verdade.
+9. Publique no GitHub Pages e instale na tela inicial.
+
+**Antes de publicar**
+- [ ] Nenhum dado pessoal, link privado ou chave no código
+- [ ] Todas as gravações testadas, inclusive sem internet
+- [ ] Reabrir o app traz tudo igual
+- [ ] Topo, barra de baixo e ícone conferidos no aparelho
+- [ ] Chave errada é recusada
+
+**Para começar com uma IA em outra conversa**, copie e complete:
+
+```text
+Quero criar um app pessoal de celular chamado [nome].
+Ele serve para [o que faz] e quem usa é [quem].
+
+Use como referência o README de https://github.com/pauloalfeu/melpe:
+mesma base (HTML, CSS e JavaScript puros no GitHub Pages, Apps Script
+como API e planilha do Google como banco de dados) e mesma ordem de
+trabalho: primeiro a simulação das telas com dados inventados, depois
+a planilha.
+
+Antes de começar, confira se o projeto cabe nas limitações do README
+e me avise se não couber. Ainda não crie a planilha.
+Comece me perguntando sobre as telas.
+```
+
+## 11. O que tem em cada pasta
 
 | Onde | Para que serve |
 | --- | --- |
 | `index.html` | A página de apresentação |
-| `tutorial/` | O passo a passo para fazer a cópia |
-| `jogar/` | O jogo, com a tela de conectar a planilha |
+| `tutorial/` | O passo a passo da cópia, com imagens |
+| `jogar/melpe.js` e `melpe.css` | O jogo inteiro: telas, desenhos, regras e gravação |
+| `jogar/index.html` | A estrutura das telas e a tela de conectar |
+| `jogar/instalar.js` | O pedido para colocar na tela inicial |
 | `planilha/Codigo.gs` | O código que fica dentro da planilha |
 | `pagina/` | Os prints e as fontes da apresentação e do tutorial |
 
-O jogo é feito em HTML, CSS e JavaScript, sem bibliotecas. Os desenhos são feitos em código, no próprio navegador.
-
-</details>
+Os arquivos de `jogar/` são os que rodam de verdade, sem etapa de montagem. Para testar uma mudança no computador, rode `python3 -m http.server` na pasta do projeto e abra `localhost:8000/jogar/`.
 
 ## Créditos
 
-As fontes do jogo e da página são Jost, Gabarito e Figtree, pela licença SIL Open Font License 1.1. O farol do foco foi inspirado no [FocusBuddy](https://github.com/toprakpt1/Focusbuddy).
+As fontes são Jost, Gabarito e Figtree, pela licença SIL Open Font License 1.1. O farol do foco foi inspirado no [FocusBuddy](https://github.com/toprakpt1/Focusbuddy).
 
 <div align="center">
 <br>
