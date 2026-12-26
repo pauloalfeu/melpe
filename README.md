@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icone-192.png" width="120" alt="Ícone do Melpe: o Perseu e a Mel na frente de uma ilha com um farol">
+<img src="jogar/icone-192.png" width="120" alt="Ícone do Melpe: o Perseu e a Mel na frente de uma ilha com um farol">
 
 # Melpe
 
@@ -9,17 +9,17 @@
 Cada projeto vira uma ilha, com fases curtinhas.<br>
 O Perseu e a Mel, dois gatos laranja, vão junto com você.
 
-[**Abrir o jogo**](https://pauloalfeu.github.io/melpe/) · [**Fazer a minha cópia**](https://pauloalfeu.github.io/melpe/tutorial/#tut) · [**Como funciona**](https://pauloalfeu.github.io/melpe/tutorial/)
+[**Conhecer o Melpe**](https://pauloalfeu.github.io/melpe/) · [**Fazer a minha cópia**](https://pauloalfeu.github.io/melpe/tutorial/) · [**Abrir o jogo**](https://pauloalfeu.github.io/melpe/jogar/)
 
 </div>
 
 <br>
 
 <div align="center">
-<img src="tutorial/telas/mapa.png" width="23%" alt="O mapa, com uma ilha para cada projeto">
-<img src="tutorial/telas/trilha.png" width="23%" alt="As fases de um projeto, em uma montanha">
-<img src="tutorial/telas/treino.png" width="23%" alt="Um treino em slides, com os gatos fazendo o exercício">
-<img src="tutorial/telas/farol.png" width="23%" alt="O farol, com o tempo de foco correndo">
+<img src="pagina/mapa.png" width="23%" alt="O mapa, com uma ilha para cada projeto">
+<img src="pagina/trilha.png" width="23%" alt="As fases de um projeto, em uma montanha">
+<img src="pagina/treino.png" width="23%" alt="Um treino em slides, com os gatos fazendo o exercício">
+<img src="pagina/farol.png" width="23%" alt="O farol, com o tempo de foco correndo">
 </div>
 
 <br>
@@ -51,7 +51,7 @@ O jogo não tem cadastro nem servidor próprio. A chave fica guardada só no seu
 
 ## Faça a sua cópia
 
-Não precisa saber programar. O [tutorial](https://pauloalfeu.github.io/melpe/tutorial/#tut) mostra cada passo:
+Não precisa saber programar. O [tutorial](https://pauloalfeu.github.io/melpe/tutorial/) mostra cada passo:
 
 1. Copie a planilha modelo para a sua conta.
 2. Rode a função `minhaChave` e guarde a chave.
@@ -61,17 +61,17 @@ Não precisa saber programar. O [tutorial](https://pauloalfeu.github.io/melpe/tu
 6. Cole o endereço e a chave. Pronto!
 
 <details>
-<summary><b>O que tem em cada arquivo</b></summary>
+<summary><b>O que tem em cada pasta</b></summary>
 
 <br>
 
-| Arquivo | Para que serve |
+| Onde | Para que serve |
 | --- | --- |
-| `index.html`, `melpe.css`, `melpe.js` | O jogo |
-| `abre.js` | A tela de espera |
-| `manifest.webmanifest`, `icone-*.png` | O nome e o ícone na tela do celular |
+| `index.html` | A página de apresentação |
+| `tutorial/` | O passo a passo para fazer a cópia |
+| `jogar/` | O jogo, com a tela de conectar a planilha |
 | `planilha/Codigo.gs` | O código que fica dentro da planilha |
-| `tutorial/` | A página que explica o jogo e ensina a fazer a cópia |
+| `pagina/` | Os prints e as fontes da apresentação e do tutorial |
 
 O jogo é feito em HTML, CSS e JavaScript, sem bibliotecas. Os desenhos são feitos em código, no próprio navegador.
 
