@@ -959,6 +959,5 @@ rtem=k=>{const q=rdados(mchave(k));return q.d||q.f||q.t||q.n};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({vv:9,meses,mesA,mab,compras,notas,fo,fops:[tela,somOn,outro],focos,mf,baus,mb,cb,pj:P.map((q,i)=>i<FIXOS?{n:q.n,o:q.o,sh:q.sh,ic:q.ic,f:q.f,k:q.k,l:q.l}:{...q}),gi,done,cur,sel,ticks,best,dias,hoje,tem,fora,pegas,bn,cam:MAPA.cam,cr:MAPA.cresce,v:M.dataset.v}));
 const start=d=>{if(d?.vv===9){({meses,mesA,mab,compras}=d);d.pj.forEach((q,i)=>{if(P[i])Object.assign(P[i],q);else P.push(q)});({baus,mb,cb,gi,done,cur,sel,ticks,best,dias,hoje,tem,fora,pegas,bn,focos,mf,fo}=d);[tela,somOn,outro]=d.fops;if(fo.e==='fim')pose.perseu=pose.mel=4;if(d.notas?.length&&!notas.length)notas=d.notas;if(d.cam)MAPA.cam=d.cam;Object.assign(MAPA.cresce,d.cr);M.dataset.v=d.v==='retro'?'diario':d.v}
  draw();place();document.body.dataset.pronto=1};
-const corT=()=>{const s=$(M.dataset.v),f=s?.querySelector('.faixa'),c=s?.classList.contains('noite')?'#5b4a94':f?getComputedStyle(f).getPropertyValue('--f').trim()||'#ffc7ad':'#ffc7ad';document.documentElement.style.backgroundColor=c;document.querySelector('meta[name=theme-color]').content=c};new MutationObserver(()=>requestAnimationFrame(corT)).observe(M,{attributes:true,attributeFilter:['data-v']});corT();
 if(REAL)abreP();else hot?.ready?hot.ready(start):start(hot?.data);
 }
