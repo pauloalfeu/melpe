@@ -25,13 +25,19 @@ function doGet() {
   return texto_('Melpe conectado. Cole este endereço no jogo, junto com a sua chave.');
 }
 
+// Muda quando este código muda. O jogo usa para saber se a planilha já aceita convites.
+var VERSAO = 2;
+
 /** O jogo fala com a planilha por aqui. Sem a chave certa, nada é lido nem mudado. */
 function doPost(e) {
   try {
     var p = JSON.parse(e.postData.contents), certa = PropertiesService.getScriptProperties().getProperty('chave');
+    // quem vem com um convite só alcança a tarefa daquele convite, nunca o resto
+    if (p.convite !== undefined) return texto_(JSON.stringify(convite_(p)));
     if (!certa || typeof p.chave !== 'string' || p.chave.trim() !== certa) return texto_(JSON.stringify({ erro: 'A chave não confere.', cod: 'chave' }));
     if (p.acao === 'carregar') return texto_(JSON.stringify({ ok: carregar_() }));
     if (p.acao === 'salvar') return texto_(JSON.stringify({ ok: salvar_(p.dados) }));
+    if (p.acao === 'versao') return texto_(JSON.stringify({ ok: VERSAO }));
     return texto_(JSON.stringify({ erro: 'Pedido desconhecido.' }));
   } catch (x) {
     return texto_(JSON.stringify({ erro: String(x && x.message || x) }));
@@ -174,6 +180,80 @@ function gravar_(ss, nome, m, x, fuso) {
     var resto = t.aba.getRange(L.length + 2, 1, n0 - L.length, largura);
     resto.clearContent();
     resto.clearDataValidations();
+  }
+}
+
+// ---------- convites: outra pessoa vê e muda os itens de UMA tarefa, sem a chave
+// O convite fica na coluna convite da aba Tarefas, como "enviado:" e um código comprido.
+// Apagar essa célula cancela o convite na hora.
+var CAMPOS_ITEM = ['ordem', 'texto', 'feito', 'descrição', 'animação', 'link'];
+
+function convite_(p) {
+  var trava = LockService.getScriptLock();
+  trava.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet(), fuso = ss.getSpreadsheetTimeZone(), tarefa = doConvite_(ss, p.convite, fuso);
+    if (!tarefa) return { erro: 'Este convite não vale mais.', cod: 'convite' };
+    if (p.acao === 'salvar') mudarItens_(ss, tarefa.id, JSON.parse(p.dados), fuso);
+    else if (p.acao !== 'carregar') return { erro: 'Pedido desconhecido.' };
+    SpreadsheetApp.flush();
+    if (p.acao === 'salvar') return { ok: 'ok' };
+    tarefa.itens = linhas_(ss, 'Itens', fuso).filter(function (o) { return o.id !== '' && String(o.tarefa) === tarefa.id; });
+    return { ok: tarefa };
+  } finally {
+    trava.releaseLock();
+  }
+}
+
+function linhas_(ss, nome, fuso) {
+  var t = ler_(ss, nome, fuso);
+  return t.linhas.map(function (l) {
+    var o = {};
+    t.cab.forEach(function (c, i) { if (c) o[c] = sair_(nome, c, l[i], fuso); });
+    return o;
+  });
+}
+
+function doConvite_(ss, codigo, fuso) {
+  if (typeof codigo !== 'string' || !/^[0-9a-f]{40}$/.test(codigo)) return null;
+  var r = linhas_(ss, 'Tarefas', fuso).filter(function (o) { return o.id !== '' && String(o.convite).trim() === 'enviado:' + codigo; })[0];
+  return r ? { id: String(r.id), nome: r.nome, 'ícone': r['ícone'], modo: r.modo, completa: r['última vez completa'] } : null;
+}
+
+// Só passa o que é item desta tarefa, e só nas colunas de item. O resto é recusado.
+function mudarItens_(ss, tarefa, d, fuso) {
+  var dono = {}, m = {}, novos = 0, total = 0;
+  linhas_(ss, 'Itens', fuso).forEach(function (o) {
+    if (o.id === '') return;
+    dono[o.id] = String(o.tarefa);
+    if (dono[o.id] === tarefa) total++;
+  });
+  Object.keys(d.m || {}).forEach(function (k) {
+    var l = d.m[k], o = {};
+    if (!/^[\w-]{1,60}$/.test(k) || (dono[k] !== undefined && dono[k] !== tarefa)) throw new Error('Este item não é da tarefa do convite.');
+    CAMPOS_ITEM.forEach(function (c) {
+      if (l[c] === undefined) return;
+      if (c === 'feito') o[c] = l[c] === true;
+      else if (c === 'ordem') o[c] = Math.max(1, Math.floor(Number(l[c])) || 1);
+      else o[c] = String(l[c]).slice(0, c === 'link' ? 500 : 200);
+      if (c === 'link' && o[c] && !/^https?:\/\//i.test(o[c])) throw new Error('Link inválido.');
+    });
+    // item que não existe só nasce se veio inteiro; se foi apagado pela outra pessoa, continua apagado
+    if (dono[k] === undefined) {
+      if (l.id !== k || o.texto === undefined) return;
+      o.id = k;
+      o.tarefa = tarefa;
+      novos++;
+    }
+    m[k] = o;
+  });
+  if (total + novos > 60) throw new Error('A lista chegou ao limite de itens.');
+  var x = (d.x || []).filter(function (k) { return dono[k] === tarefa; });
+  gravar_(ss, 'Itens', m, x, fuso);
+  if (/^\d{4}-\d\d-\d\d$/.test(d.completa || '')) {
+    var t = {};
+    t[tarefa] = { 'última vez completa': d.completa };
+    gravar_(ss, 'Tarefas', t, [], fuso);
   }
 }
 

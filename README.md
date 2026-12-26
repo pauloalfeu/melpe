@@ -68,7 +68,8 @@ flowchart LR
 
 - **O app é igual para todo mundo.** Ele não traz nenhum dado de ninguém.
 - **Cada pessoa tem a própria planilha**, com o próprio endereço de Apps Script e a própria chave.
-- **Existem só dois pedidos:** `carregar`, que devolve todas as abas, e `salvar`, que recebe apenas o que mudou.
+- **Os dois pedidos principais** são `carregar`, que devolve todas as abas, e `salvar`, que recebe apenas o que mudou.
+- **`versao`** diz se o código da planilha já aceita convites.
 
 O pedido é simples:
 
@@ -152,11 +153,23 @@ As funções principais em `jogar/melpe.js`:
 
 Este é o pedaço mais reaproveitável do projeto, junto com o `planilha/Codigo.gs`.
 
+### Tarefas em dupla
+
+A lista mora só na planilha de quem convidou. O convite leva o endereço dela e um código próprio, sorteado para aquela tarefa, e nunca a chave.
+
+- **Quem convida** guarda `enviado:código` na coluna `convite` da aba Tarefas.
+- **Quem entra** guarda `recebido:endereço:código` na própria planilha. Os itens não são copiados para lá.
+- **O pedido vai com `convite` no lugar de `chave`.** O Apps Script acha a tarefa daquele código e só aceita mudar os itens dela.
+- **Com a lista aberta**, o app busca novidades a cada 5 segundos. Se algo ainda não foi salvo, ele espera.
+- **Completar a lista** paga a moeda para os dois, cada um no próprio histórico.
+- **Apagar o código da coluna `convite`** cancela o acesso.
+
 ## 6. Segurança
 
 - **A planilha continua privada.** Quem acessa é o código, em nome da dona da conta.
 - **O endereço do Apps Script é público, mas não basta.** Sem a chave de 64 caracteres, ele não devolve nada.
 - **A chave não fica no código.** Ela mora nas propriedades do projeto no Apps Script e no aparelho da pessoa.
+- **Um convite abre uma tarefa só.** Quem tiver a mensagem do convite pode ver e mudar os itens dela, até o convite ser cancelado.
 - **O acesso é só à planilha do app**, por causa do `@OnlyCurrentDoc`.
 - **As funções internas terminam em `_`**, e a resposta é sempre texto, nunca uma página.
 - **Textos que começam com `=` são guardados como texto**, para ninguém criar fórmulas pelo app.
@@ -182,7 +195,7 @@ Este é o pedaço mais reaproveitável do projeto, junto com o `planilha/Codigo.
 
 **Não serve para**
 - **Dados de pacientes ou de outras pessoas**, senhas e documentos. A proteção é uma chave única, sem contas, permissões ou registro de quem acessou.
-- Várias pessoas editando os mesmos dados ao mesmo tempo.
+- Muitas pessoas editando os mesmos dados ao mesmo tempo. Listas em dupla funcionam, mas não em tempo real.
 - Muitos registros, buscas pesadas ou relatórios grandes.
 - Chat, tempo real ou avisos no celular.
 - Loja virtual ou serviço cobrado. O GitHub Pages [não permite esse uso](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
