@@ -55,7 +55,7 @@ Não precisa saber programar. O [tutorial](https://pauloalfeu.github.io/melpe/tu
 
 1. Copie a planilha modelo para a sua conta.
 2. Rode a função `minhaChave` e guarde a chave.
-3. Autorize o código a usar a sua planilha.
+3. Autorize o código a usar a sua planilha, se o Google pedir.
 4. Crie o seu endereço no Apps Script.
 5. Coloque o jogo na tela inicial do celular.
 6. Cole o endereço e a chave. Pronto!
