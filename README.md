@@ -153,6 +153,10 @@ As funções principais em `jogar/melpe.js`:
 
 Este é o pedaço mais reaproveitável do projeto, junto com o `planilha/Codigo.gs`.
 
+### Seções dentro de uma lista
+
+Uma seção é uma linha comum da aba Itens, com a palavra `secao` na coluna `animação`. Ela não conta como item e não precisa de mudança no código da planilha. Os itens que vêm depois dela, até a próxima seção, são dela. Uma tarefa com seções aparece sempre em lista. O limite é de 100 itens, ou 60 linhas (contando as seções) quando a tarefa é em dupla.
+
 ### Tarefas em dupla
 
 A lista mora só na planilha de quem convidou. O convite leva o endereço dela e um código próprio, sorteado para aquela tarefa, e nunca a chave.
