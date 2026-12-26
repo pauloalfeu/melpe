@@ -24,7 +24,7 @@
   e('insf').onclick = fecha;
   addEventListener('keydown', v => { if (v.key === 'Escape') fecha(); });
   if (ios) {
-    mostra(/Safari\//.test(ua) ? 'Toque em Compartilhar e depois em Adicionar à Tela de Início.' : 'Abra esta página no Safari para poder adicionar.');
+    mostra(/Safari\//.test(ua) ? 'Toque em Compartilhar, depois em Ver mais e em Adicionar à Tela de Início.' : 'Abra esta página no Safari para poder adicionar.');
     return;
   }
   const espera = setTimeout(() => mostra('Abra o menu do navegador e escolha Adicionar à tela inicial.'), 4000);
