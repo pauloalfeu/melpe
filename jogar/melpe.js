@@ -1244,6 +1244,20 @@ CHAOP='chão das ilhas',chaoT=()=>P.filter(q=>!q.falta&&CHAOS[q.ch]).map(q=>`${i
 chaoL=t=>{for(const q of P)delete q.ch;for(const l of t.split(';')){const[k,c='']=l.split(':').map(v=>v.trim()),h=c.toLowerCase().replace('ã','a'),q=P.find(q=>q.sid===k);if(q&&CHAOS[h])q.ch=h}},
 mapaT=m=>Object.entries(m).map(([k,{w,h,l}])=>`${k} ${Math.round(w)}x${Math.round(h)} ${Object.entries(l).map(([i,[x,y]])=>`${i}:${x},${y}`).join(' ')}`).join('; '),
 mapaL=t=>{const m={};for(const p of t.split(';')){const[k,t2,...l]=p.trim().split(/\s+/),a=/^(\d+)x(\d+)$/.exec(t2||'');if(!a||!/^[\d.]+$/.test(k)||+a[1]<200||+a[2]<200||+a[1]>4000||+a[2]>4000)continue;const o={};for(const e of l){const b=/^([\w-]+):(-?\d+),(-?\d+)$/.exec(e);if(b)o[b[1]]=[+b[2],+b[3]]}if(Object.keys(o).length)m[k]={w:+a[1],h:+a[2],l:o}}return m};
+// linhas da aba Perfil que o jogo cria sozinho quando faltam: a explicação de cada uma e o valor de agora.
+// Novidade que só precisa de uma linha nova: basta pôr aqui, e ninguém precisa mexer na planilha
+const LINHASP={[MAIOR]:['Códigos das tarefas com Aumentar tamanho ligado, separados por vírgula.'],[AQP]:['Tarefas que ficam juntas no mapa: o formato e os códigos. Um ponto e vírgula separa um arquipélago do outro.'],
+[MAPAP]:['O lugar das ilhas que você arrumou no botão Reorganizar, um trecho para cada formato de tela. Vazio usa a arrumação automática.',()=>mapaT(MAPA.meu)],
+[CHAOP]:['O chão que você escolheu para cada ilha, como p02: dunas; p03: mangue. As opções são cor, sertao, dunas e mangue. Quem não aparece usa o chão automático.',()=>chaoT()]};
+// versão mínima do código da planilha (VERSAO, em planilha/Codigo.gs). Se a da pessoa for mais antiga, aparece o aviso
+const PRECISA=4,VERP='melpe-versao',AVIP='melpe-avisado';let aceita=false,gsNovo='';
+async function versaoP(){const c=pega(CON),g=pega(VERP);let v=g&&g.u===c.u?+g.v||0:0;
+ if(v<PRECISA){try{v=+await chama1('versao')||0}catch(e){if(e.cod||!/desconhecido/i.test(e.message))return;v=0}guardaL(VERP,{u:c.u,v})}
+ if(v>=PRECISA){aceita=true;guardaL(AVIP,null);if(Object.keys(LINHASP).some(k=>!base0.Perfil[k]))say('Planilha atualizada! O jogo está criando o que faltava nela.')}
+ else if(Date.now()-(pega(AVIP)||0)>6048e5)avisoP()}
+function avisoP(){const d=$('avp');if(d.open||!d.showModal||M.dataset.v!=='mapa'||MAPA.arrumando||fo.e!=='parado')return;$('avi').innerHTML=auto(B.g(-22,0,1,B.senta(CAT.perseu.b,roupa('perseu')))+B.g(24,1,.9,`<g transform="scale(-1 1)">${B.senta(CAT.mel.b,roupa('mel'))}</g>`),130,96);d.showModal();d.focus();if(REAL)fetch('../planilha/Codigo.gs').then(r=>r.ok?r.text():'').then(t=>gsNovo=t).catch(()=>{})}
+$('avp').onclose=()=>guardaL(AVIP,Date.now());$('avn').onclick=()=>$('avp').close();
+$('avc').onclick=()=>{const b=$('avc'),f=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copiar o código',2600)};if(!REAL)return f('Só no jogo oficial');if(!gsNovo)return f('Tente de novo');try{navigator.clipboard.writeText(gsNovo).then(()=>f('Copiado!'),()=>f('Não deu aqui'))}catch{f('Não deu aqui')}};
 function tabelas(){const T={Projetos:{},Fases:{},Passos:{},Links:{},Tarefas:{},Itens:{},Perfil:{},Lojinha:{},Moedas:{},Dias:{},Focos:{},'Diário':{}};
  P.forEach((q,i)=>{if(q.falta)return;const p=idP(q);T.Projetos[p]={id:p,nome:q.n,'ícone':q.ic||'','situação':SIT[q.o||0],'fases com nuvem':q.k||0,cor:q.cor,desenho:q.id||'arte'+(q.arte||0),x:Math.round(q.x),y:Math.round(q.y)};
   q.f.forEach((f,j)=>{const k=idF(q,f),t=ticks[i+'-'+j]||[];T.Fases[k]={id:k,projeto:p,ordem:j+1,nome:f[0],'explicação':f[1]||'','concluída':j<done[i],'moedas pagas':j<best[i]};f[2].forEach((s,n)=>{const c=`${k}s${p2(n+1)}`;T.Passos[c]={id:c,fase:k,ordem:n+1,texto:s,feito:j<done[i]||t.includes(n)}})});
@@ -1254,6 +1268,7 @@ function tabelas(){const T={Projetos:{},Fases:{},Passos:{},Links:{},Tarefas:{},I
  {const v=[...new Set(baus.map(q=>q.aq).filter(Boolean))].map(a=>baus.filter(q=>q.aq===a)).filter(g=>g.length>1).map(g=>`${AQF[g[0].aqf]||AQF.h}: ${g.map(idT).join(', ')}`).join('; ');if(v||base0?.Perfil?.[AQP])T.Perfil[AQP]={campo:AQP,valor:v}}
  if(base0?.Perfil?.[CHAOP])T.Perfil[CHAOP]={campo:CHAOP,valor:chaoT()};
  {const v=mapaT(MAPA.meu);if(base0?.Perfil?.[MAPAP])T.Perfil[MAPAP]={campo:MAPAP,valor:v}}
+ if(aceita&&base0)for(const[k,[t,f]]of Object.entries(LINHASP))if(!base0.Perfil[k])T.Perfil[k]={campo:k,valor:T.Perfil[k]?.valor??f?.()??'','o que é':t};
  compras.forEach(o=>T.Lojinha[o.k]={item:o.k,nome:LOJA.find(q=>q.k===o.k)?.n||o.k,'comprado em':o.d,'em uso':!fora.includes(o.k)});
  livro.forEach((r,k)=>T.Moedas[k]=r);if(hoje)diasJ.add(diaA);diasJ.forEach(d=>T.Dias[d]={data:d});focos.forEach(q=>T.Focos[q.id]={id:q.id,data:q.ts,minutos:q.m,moedas:q.g});
  notas.forEach(q=>T['Diário']['d'+q.i]={id:'d'+q.i,data:q.d,'título':q.h||'',texto:q.t||''});return T}
@@ -1304,7 +1319,7 @@ $('fco').onsubmit=async e=>{e.preventDefault();const u=$('cou').value.replace(/\
  if(pega(CON)?.u!==u){guardaL(FILA,null);guardaL(FOCO,null);guardaL(COMP,null);guardaL('melpe-meu-mapa',null)}guardaL(CON,{u,k});if(!pega(CON)){$('coe').textContent='Este navegador não deixou guardar os dados. Saia da guia anônima e tente de novo.';return}document.activeElement?.blur?.();$('conecta').hidden=true;abreP()};
 async function abreP(){if(!pega(CON)){conecta();return}melpeTela('Abrindo o seu mapa…');try{const f=pega(FILA);if(f){await chama1('salvar',JSON.stringify(f));guardaL(FILA,null)}poe(JSON.parse(await chama1('carregar')))}catch(e){console.error(e);if(e.cod){conecta(e.message);return}melpeTela('Não consegui abrir a planilha. Confira a internet e tente de novo.',abreP,String(e?.message||e));return}
  const f=pega(FOCO);if(f&&['foco','pausa','pausado'].includes(f.e)&&f.d)fo=f;$('ajsh').closest('.lin').style.display=$('rnota').style.display='none';
- draw();place();document.body.dataset.pronto=1;setInterval(salvaP,700);setInterval(rodaC,1000);melpeTela()}
+ draw();place();document.body.dataset.pronto=1;setInterval(salvaP,700);setInterval(rodaC,1000);melpeTela();setTimeout(versaoP,1500)}
 document.addEventListener('visibilitychange',async()=>{if(!REAL||!base0)return;if(document.hidden){saiu=Date.now();salvaP(true);return}virada();baus.forEach(q=>{if(q.sh||q.nt)q.vez=0});if(Date.now()-saiu<12e4||indo||M.dataset.v!=='mapa'||MAPA.arrumando||fo.e!=='parado'||mudou(base0,tabelas())||pendeC())return;
  try{const d=JSON.parse(await chama1('carregar'));if(!indo&&M.dataset.v==='mapa'&&fo.e==='parado'&&!mudou(base0,tabelas())&&!pendeC()){poe(d);draw()}}catch(e){console.error(e)}});
 const rdados=pr=>{const v=k=>k.startsWith(pr),m=[...livro.values()].filter(r=>v(mesDe(+r.data))),de=t=>m.filter(r=>r.tipo===t),fz=de('fase'),pp={};for(const r of fz){const q=P.find(q=>q.sid&&String(r['código']).startsWith(q.sid+'f'));if(q)pp[q.n]=(pp[q.n]||0)+1}const[top,tf]=Object.entries(pp).sort((a,b)=>b[1]-a[1])[0]||['',0],fc=focos.filter(q=>v(q.d));

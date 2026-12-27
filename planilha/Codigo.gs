@@ -26,7 +26,7 @@ function doGet() {
 }
 
 // Muda quando este código muda. O jogo usa para saber o que a planilha já aceita.
-var VERSAO = 3;
+var VERSAO = 4;
 
 /** O jogo fala com a planilha por aqui. Sem a chave certa, nada é lido nem mudado. */
 function doPost(e) {
@@ -259,12 +259,24 @@ function mudarItens_(ss, tarefa, d, fuso) {
   }
 }
 
-// No Perfil só a coluna valor muda, célula por célula, para não encostar nas contas automáticas
+// No Perfil só a coluna valor muda, célula por célula, para não encostar nas contas automáticas.
+// Se o jogo mandar uma linha que ainda não existe, ela é criada no fim, com a explicação ao lado.
 function perfil_(ss, m) {
   var t = ler_(ss, 'Perfil', ''), j = t.cab.indexOf('valor');
   if (j < 0) throw new Error('Na aba Perfil, não achei a coluna valor.');
+  var fim = t.linhas.length + 1, largura = t.cab.length;
+  while (fim > 1 && t.linhas[fim - 2].every(function (v) { return v === ''; })) fim--;
   Object.keys(m).forEach(function (k) {
-    if (t.onde[k] === undefined) return;
+    if (t.onde[k] === undefined) {
+      // só cria se a linha veio inteira
+      if (m[k].campo !== k || m[k].valor === undefined || !k.trim() || k.length > 40) return;
+      if (fim + 1 > t.aba.getMaxRows()) t.aba.insertRowsAfter(t.aba.getMaxRows(), 10);
+      var nova = t.aba.getRange(fim + 1, 1, 1, largura);
+      if (fim > 1) t.aba.getRange(fim, 1, 1, largura).copyTo(nova, { formatOnly: true });
+      nova.setValues([t.cab.map(function (c) { return m[k][c] === undefined ? '' : seguro_(m[k][c]); })]);
+      fim++;
+      return;
+    }
     var cel = t.aba.getRange(t.onde[k] + 2, j + 1);
     if (!cel.getFormula()) cel.setValue(seguro_(m[k].valor));
   });

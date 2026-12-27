@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Melpe</title>
 <meta name="description" content="Seus projetos viram ilhas em um mapa, com o Perseu e a Mel.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="melpe.css">
 </head>
 <body>
+<dialog id="avp" tabindex="-1" autofocus aria-labelledby="avt"><div id="avi" aria-hidden="true"></div><h2 id="avt">Tem novidade no Melpe!</h2><p>Para guardar tudo o que é novo, a sua planilha precisa de uma atualização. É só trocar o código dela.</p><p class="nota">É mais fácil pelo computador, e nada do que você fez se perde. Sem atualizar, o jogo continua funcionando.</p><a class="main" id="avl" target="_blank" rel="noopener" href="../tutorial/#atualizar">Ver o passo a passo</a><div class="dois"><button type="button" class="acao" id="avc">Copiar o código</button><button type="button" class="acao" id="avn">Agora não</button></div></dialog>
 <main data-v="mapa"><section id="mapa" aria-label="Mapa de projetos"><div id="palco" aria-label="Mundo, arraste para explorar"><canvas id="mar" aria-hidden="true"></canvas><div id="nomes"></div></div>
 <div id="cab"><div class="l"><h1>Mapa</h1><span class="moeda"><i data-k="coin" data-t="24"></i><b class="px" id="pts"></b><span class="so">moedas</span></span></div><div class="l niv"><span id="niv"></span><span class="barra" id="nivb"></span></div><div><button class="main" id="seguir"></button><p id="rdica" role="status">Arraste as ilhas para onde quiser</p></div></div>
 <div id="dupla"><button class="f" id="rabre" aria-label="Reorganizar o mapa"><i data-k="mover" data-t="18"></i></button><button class="f" id="zoom"><i data-k="lupa" data-t="13"></i><span>Aproximar</span></button></div><button class="f" id="rok">Pronto</button>

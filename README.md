@@ -69,7 +69,7 @@ flowchart LR
 - **O app é igual para todo mundo.** Ele não traz nenhum dado de ninguém.
 - **Cada pessoa tem a própria planilha**, com o próprio endereço de Apps Script e a própria chave.
 - **Os dois pedidos principais** são `carregar`, que devolve todas as abas, e `salvar`, que recebe apenas o que mudou.
-- **`versao`** diz se o código da planilha já aceita convites.
+- **`versao`** diz qual é o código da planilha. Se for menor que `PRECISA`, em `jogar/melpe.js`, o jogo mostra o aviso de atualização, no máximo uma vez por semana. Ao mudar `Codigo.gs`, aumente `VERSAO`. Só aumente `PRECISA` se a pessoa realmente precisar trocar o código.
 
 O pedido é simples:
 
@@ -125,7 +125,7 @@ Cada aba é uma tabela, a primeira linha tem os nomes das colunas e cada linha t
 | Focos | Focos concluídos | `id` |
 | Diário | Anotações | `id` |
 
-O app só preenche preferências que já têm linha na aba Perfil. O arquipélago (tarefas juntas no mapa) usa a linha `arquipélagos`, com um valor como `deitado: t02, t03, t04`. Os formatos são deitado, em V e em pé.
+O app cria sozinho as linhas da aba Perfil que faltam (lista `LINHASP`, em `jogar/melpe.js`), se o código da planilha for da versão 4 ou mais nova. Com código mais antigo, ele só preenche as linhas que já existem. O arquipélago (tarefas juntas no mapa) usa a linha `arquipélagos`, com um valor como `deitado: t02, t03, t04`. Os formatos são deitado, em V e em pé.
 
 O botão Reorganizar guarda o lugar das ilhas na linha `meu mapa`, um trecho para cada formato de tela, como `1.52 620x942 p01:-120,40 t01:200,85`. São as distâncias até o farol. Vazio, vale a arrumação automática. Se a planilha não tem essa linha, a arrumação fica só no aparelho.
 
