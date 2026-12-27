@@ -1022,7 +1022,9 @@ const cartao=()=>{const q=I[aberta],f=prog(q),nv=q.p!=null&&nuvens(q.p);$('cnome
  $('cp').textContent=(q.g?fo.e==='parado'?'É aqui que você liga o modo foco, com 25, 45 ou 60 minutos.':fmapa()+'.':nv?`Ainda é uma ideia. ${nv===1?'Falta 1 fase':`Faltam ${nv} fases`} para a nuvem sumir.`:!f[1]?'Nenhum item ainda.':f[0]>=f[1]?q.t?'Tudo feito!':'Projeto completo!':`${f[0]} de ${f[1]} ${q.t?'itens':'fases'}. ${q.t?'Próximo':'Próxima'}: ${pr}.`)+(q.sh?` ${quem(q)}.`:'')+(q.nt?' Ligada ao Notion.':'');
  $('cabre').textContent=q.g?'Abrir o farol':q.t?'Abrir tarefa':'Abrir projeto';
  const c=$('foto'),d=D[q.k],r=84*dpr;c.width=c.height=r;if(d){const k=Math.min(r/d.w,r/d.h),g=c.getContext('2d');g.setTransform(k,0,0,k,(r-d.w*k)/2-d.x*k,(r-d.h*k)/2-d.y*k);g.drawImage(d.c,d.x,d.y,d.w,d.h)}};
-const abre=i=>{aberta=i;const q=I[i];cartao();const cd=$('card');cd.hidden=false;cd.style.animation='none';cd.offsetWidth;cd.style.animation='';$('acoes').hidden=true;$('toast').hidden=true;
+// o cartão pode abrir embaixo do dedo: o mesmo toque não vale para os botões dele
+let abriuT=0;$('card').addEventListener('click',e=>{if(e.isTrusted&&performance.now()-abriuT<350){e.stopPropagation();e.preventDefault()}},true);
+const abre=i=>{abriuT=performance.now();aberta=i;const q=I[i];cartao();const cd=$('card');cd.hidden=false;cd.style.animation='none';cd.offsetWidth;cd.style.animation='';$('acoes').hidden=true;$('toast').hidden=true;
  const z=Math.max(cam.z,fit*2.3),sobra=cd.offsetHeight+12;vai(q.x,q.y+sobra/2/z+(q.g?-22:4),z)};
 const fecha=()=>{aberta=null;$('card').hidden=true;$('acoes').hidden=false;sujo=true},tudoV=()=>{fecha();vai(...inicio())};
 const abrir=()=>{const q=I[aberta];if(!q)return;fecha();q.g?abreF():q.b!=null?abreB(q.b):world(q.p)};$('cabre').onclick=abrir;
