@@ -127,6 +127,8 @@ Cada aba é uma tabela, a primeira linha tem os nomes das colunas e cada linha t
 
 O app só preenche preferências que já têm linha na aba Perfil. O arquipélago (tarefas juntas no mapa) usa a linha `arquipélagos`, com um valor como `deitado: t02, t03, t04`. Os formatos são deitado, em V e em pé.
 
+O botão Reorganizar guarda o lugar das ilhas na linha `meu mapa`, um trecho para cada formato de tela, como `1.52 620x942 p01:-120,40 t01:200,85`. São as distâncias até o farol. Vazio, vale a arrumação automática. Se a planilha não tem essa linha, a arrumação fica só no aparelho.
+
 Regras que evitaram problemas:
 - **Colunas achadas pelo nome**, não pela posição. Dá para reordenar as colunas sem quebrar o app.
 - **O código da linha carrega o parentesco.** `p01f02s03` é o passo 3 da fase 2 do projeto 1.
