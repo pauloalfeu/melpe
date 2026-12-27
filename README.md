@@ -175,7 +175,8 @@ A lista mora na página do Notion. A planilha guarda só `notion:código da pág
 - **`planilha/Notion.gs` é um arquivo à parte.** Quem não usa Notion não precisa dele, nem da permissão extra do Google.
 - **A chave fica na propriedade `notion` do script.** O jogo pede para o Apps Script, e ele fala com o Notion.
 - **Títulos viram seções, e quadradinhos viram itens.** O link de dentro do item, ou logo abaixo dele, vira o link do item. O resto da página fica só no Notion.
-- **O código só lê e marca quadradinhos.** Ele não cria nem apaga nada.
+- **O jogo cria, muda, marca e apaga itens e seções.** O que ele apaga vai para a lixeira do Notion. A ordem só muda pela página, porque a API do Notion não move blocos.
+- **Item com outros itens dentro não é apagado pelo jogo**, para nada sumir sem querer.
 - **Com a lista aberta**, o app confere a página a cada 15 segundos. Se ela não mudou, gasta um pedido só, porque a última leitura fica guardada.
 
 ## 6. Segurança
