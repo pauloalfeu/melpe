@@ -44,7 +44,7 @@ form label,label.t{font-weight:600}.card>label:not(.op),form>label:not(.op){disp
 #palco{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden;background:linear-gradient(#ffdcc0,#e2ead2 24%,#a6dad0 48%,#74bdc4 78%,#5a9fbb)}#palco.pega{cursor:grabbing}
 #mar{position:absolute;inset:0;width:100%;height:100%}#nomes{position:absolute;inset:0;pointer-events:none}
 .e{position:absolute;left:0;top:0;pointer-events:auto;text-align:center;white-space:nowrap;font-weight:600;line-height:1.1;color:#2a2252;transform-origin:0 0;will-change:transform}
-.e>span{display:block;transform:translateX(-50%);padding:0 6px 6px}.e.cima>span{transform:translate(-50%,-100%)}
+.e>span{display:block;transform:translateX(-50%);padding:0 6px 6px}
 .e.t>span::before{content:'';display:block;width:6px;height:6px;margin:0 auto 2px;background:#ffd35c;transform:rotate(45deg)}
 .e small{display:none;font-weight:500;font-size:.86em;margin-top:3px}.e.g>span{font-size:1.2em}.perto .e small,.e.liga small{display:block}.perto .e>span>br{display:none}
 .e .bs{display:flex;gap:2px;width:96px;margin:4px auto 0}.e .bs b,.barra b{flex:1;height:5px;border-radius:3px;background:#fffc}.e .bs b.s,.barra b.s{background:var(--coral)}
