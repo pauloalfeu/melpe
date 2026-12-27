@@ -302,6 +302,12 @@ chao={
 sertao:{c:B2,t:K.areia,arv:(x,y,z,k)=>cacto(x,y,z,.95*k),bola:(x,y,z,k)=>tufo(x,y,z,1.05*k),piso:(w,d)=>[[-w*.36,d*.27,1.3],[w*.3,d*.36,1]].map(a=>pr(chf(a[0],a[1],a[2],a[2]*.8,.3),.3,.3+a[2]*.5,BA)).join('')+tufo(-w*.1,d*.4,.3,.9)},
 dunas:{c:K.areia,t:['#fff0d0',K.areia[1],K.areia[2]],arv:(x,y,z,k)=>palma(x,y,z,.62*k),bola:(x,y,z,k)=>tufo(x,y,z,.9*k),piso:(w,d)=>g(...q(-w*.27,d*.3,.3),w/9.4,lago('M-1.700 0Q-1-.75.3-.6 1.900-.4 1.600.2.7.75-.6.7-1.900.6-1.700 0z')+ln('M-.7-.1H.5','#bdeef0',.14))+g(...q(w*.3,d*.28,.3),w/9.400,lago('M-1.100 0Q-.4-.5.5-.4 1.300-.2.9.25.1.6-.6.45-1.300.4-1.100 0z')+ln('M-.3 0H.4','#bdeef0',.12))},
 mangue:{c:K.madeira,t:['#b58a72',K.madeira[1],K.madeira[2]],arv:(x,y,z,k)=>mangue(x,y,z,.5*k),bola:(x,y,z,k)=>tufo(x,y,z,1*k),piso:(w,d)=>{const a=w/2-.35,b=d/2;return poca([-a,b*.18],[-a*.4,b*.2],[a*.12,b*.5],[a,b*.3],[a,b*.62],[a*.18,b*.84],[-a*.45,b*.5],[-a,b*.52])+ln(`M${q(-a*.72,b*.34,.31)}l1.300.65M${q(a*.5,b*.52,.31)}l1.200.4`,'#c6eeea',.14)}}};
+// o mesmo chão nas ilhotas: a planta que faz par com o ícone e o piso, na altura z
+const pedaco=(x,y,z,k,c)=>g(...q(x,y,z),k,c);
+chao.sertao.ilhota={planta:(z,k)=>cacto(-1.6,-1.3,z,1.25*k),piso:(z,k)=>pr(chf(-2.050*k,.7*k,.9*k,.75*k,.25*k),z,z+.4*k,BA)+tufo(1.900*k,.2*k,z,.7*k)};
+chao.dunas.ilhota={planta:(z,k)=>carn(-1.5,-1.3,z,.78*k,4.5),piso:(z,k)=>pedaco(-1.350*k,1.050*k,z,.62*k,lago('M-1.700 0Q-1-.75.3-.6 1.900-.4 1.600.2.7.75-.6.7-1.900.6-1.700 0z')+ln('M-.7-.1H.5','#bdeef0',.16))+tufo(1.900*k,.2*k,z,.6*k)};
+chao.mangue.ilhota={planta:(z,k)=>mangue(-1.450,-1.350,z,.66*k),piso:(z,k)=>pol([[-2.550,.35],[-1.300,.3],[-.2,1.150],[1.300,1.250],[2.500,.7],[2.500,1.150],[1.500,2],[-.4,1.950],[-1.600,1.050],[-2.550,1.050]].map(a=>q(a[0]*k,a[1]*k,z+.01)),'#6cc4c4')+ln(`M${q(-1.200*k,.75*k,z+.01)}l${.9*k} ${.55*k}`,'#c6eeea',.12*k)};
+chao.sertao.ilhota.par=x=>cacto(-3,-.3,.8,1.6)+g(x+.3,-1,1,cacto(0,0,0,1.6));chao.dunas.ilhota.par=x=>carn(-3,-.3,.8,1,4.4)+g(x+.3,-1,1,carn(0,0,0,.85,4.6));chao.mangue.ilhota.par=x=>mangue(-2.700,-.4,.8,.85)+g(x+.2,-1,1,mangue(0,0,0,.72));
 return{ico,chao}})();
 Object.assign(ICO,DELTA.ico);
 Object.assign(ENF,{
@@ -409,8 +415,8 @@ const CASAF=(()=>{const{cx,pol,q,K,fE,fD,pir}=B,w=5,d=4.200,h=3,x=-w/2,y=-d/2,X=
  +olho(-1.450)+olho(1.450)+fE(0,y+d,.35,'<path d="M-.95 0V-.9A.95.95 0 0 1 .95-.9V0z" fill="#5f4d96"/><path d="M-.7 0V-.85A.7.7 0 0 1 .7-.85V0z" fill="#33295c"/>')+fD(x+w,0,1.700,'<ellipse cy=".18" rx=".5" ry=".4" fill="#c56a8b"/><circle cx="-.55" cy="-.25" r=".2" fill="#c56a8b"/><circle cx="-.19" cy="-.5" r=".21" fill="#c56a8b"/><circle cx=".19" cy="-.5" r=".21" fill="#c56a8b"/><circle cx=".55" cy="-.25" r=".2" fill="#c56a8b"/>')})();
 // ilhota com "Aumentar tamanho" ligado: pedra larga, borda dourada, duas palmeiras e bandeirinhas
 const varal=(a,b,n=6)=>{const f=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+Math.sin(Math.PI*t)*1.15];return`<path d="M${Array.from({length:21},(_,i)=>f(i/20).map(v=>v.toFixed(2)).join(' ')).join('L')}" fill="none" stroke="#33295c" stroke-width=".12"/>`+Array.from({length:n},(_,i)=>{const[x,y]=f((i+.5)/n);return`<path d="M${x-.42} ${y}h.84l-.42 1.05z" fill="${['#e8665f','#fff8ea','#5fb39a'][i%3]}"/>`}).join('')};
-function arteG(q){const k=cara(q),{g,pr,chf,palma,cil,K}=B,m={banco:B.supino0,puxador:B.puxada0,tenis:B.tenis0}[q.ic];
- return g(0,0,1.5,baseI(q)(''))+pr(q.sh?roda(3.95):chf(-3.9,-3.45,7.8,6.9,1.65),0,.55,K.ouro)+pr(q.sh?roda(3.5):chf(-3.45,-3,6.9,6,1.45),.55,.8,K.areia)+palma(-3,-.3,.8,1.35)+g(q.sh?3.1:3.4,-1,1,palma(0,0,0,1.15))+varal([-1.5,-6.5],[q.sh?3.65:3.95,-5.2])+(m?g(0,-.7,1.45,m):q.ic?emPe(q.ic,.1,1.4,5.6,5.4):g(.2,.35,1.7,S[k]()))+(q.nt?folha(-3.3,1.5,2.6):g(-3.4,1.1,.8,S.flor()))
+function arteG(q){const k=cara(q),F=chaoI(q),{g,pr,chf,palma,cil,K}=B,m={banco:B.supino0,puxador:B.puxada0,tenis:B.tenis0}[q.ic];
+ return g(0,0,1.5,baseI(q)(''))+pr(q.sh?roda(3.95):chf(-3.9,-3.45,7.8,6.9,1.65),0,.55,K.ouro)+pr(q.sh?roda(3.5):chf(-3.45,-3,6.9,6,1.45),.55,.8,F?[F.t[0],K.areia[1],K.areia[2]]:K.areia)+(F?F.ilhota.piso(.8,1.3):'')+(F?F.ilhota.par(q.sh?3.1:3.4):palma(-3,-.3,.8,1.35)+g(q.sh?3.1:3.4,-1,1,palma(0,0,0,1.15)))+varal([-1.5,-6.5],[q.sh?3.65:3.95,-5.2])+(m?g(0,-.7,1.45,m):q.ic?emPe(q.ic,.1,1.4,5.6,5.4):g(.2,.35,1.7,S[k]()))+(q.nt?folha(-3.3,1.5,2.6):F?'':g(-3.4,1.1,.8,S.flor()))
  +(q.ic&&cheio(q)?[[-2.6,1.9],[-1.6,2.4],[2.5,2]].map(a=>g(...a,1,cil(0,0,0,.6,.24,K.ouro))).join(''):'')}
 // ilhota compartilhada: base redonda cor-de-rosa, trapiche e um barquinho, como se a outra pessoa tivesse chegado
 const roda=(r,n=28)=>Array.from({length:n},(_,i)=>[r*Math.cos(i/n*6.2832),r*Math.sin(i/n*6.2832)]);
@@ -419,14 +425,17 @@ function baseS(c=''){const{pr,K,cx}=B,b=roda(3.3),t=roda(2.8);
 // ilhota ligada ao Notion: base clara e escura, de cantos retos, com uma folha de anotações na frente
 const folha=(x,y,l)=>emPe('lista',x,y,l,l*1.2);
 function baseN(c=''){const{pr,chf,K}=B,b=chf(-3.1,-2.8,6.2,5.6,.35),t=chf(-2.7,-2.4,5.4,4.8,.3);return B.agua(b)+pr(b,-2.6,-1.1,K.escuro)+pr(t,-1.1,-.25,K.neve)+pr(t,-.25,0,[K.areia[0],K.areia[1],K.areia[2]])+c}
-const baseI=q=>q.sh?baseS:q.nt?baseN:B.IL.rocha;
-function arteB(q){if(q.gd)return arteG(q);const k=cara(q),p=B.palma(-1.5,-1.3,0,1.15),m={banco:B.supino0,puxador:B.puxada0,tenis:B.tenis0}[q.ic];
+// chão da ilhota: a de pedra muda inteira. A compartilhada e a do Notion só trocam o topo, para continuarem fáceis de reconhecer
+const chaoI=q=>B.DELTA.chao[chaoP(q)],topoI=q=>q.sh?roda(2.8):q.nt?B.chf(-2.7,-2.4,5.4,4.8,.3):B.chf(-2.6,-2.3,5.2,4.6,1.1),
+baseI=q=>{const F=chaoI(q),b=q.sh?baseS:q.nt?baseN:B.IL.rocha;if(!F)return b;const{pr,pol,chf,agua}=B,o=chf(-3,-2.7,6,5.4,1.3);
+ return c=>q.sh||q.nt?b(c&&pol(topoI(q).map(a=>B.q(a[0],a[1],0)),F.t[0])+F.ilhota.piso(0,1)+c):agua(o)+pr(o,-2.6,-.9,F.c)+pr(topoI(q),-.9,0,[F.t[0],F.c[1],F.c[2]])+(c&&F.ilhota.piso(0,1)+c)};
+function arteB(q){if(q.gd)return arteG(q);const k=cara(q),F=chaoI(q),p=F?F.ilhota.planta(0,1):B.palma(-1.5,-1.3,0,1.15),m={banco:B.supino0,puxador:B.puxada0,tenis:B.tenis0}[q.ic];
  return baseI(q)((q.nt?folha(-2.75,1.75,1.9):'')+p+(m||(q.ic?emPe(q.ic,.3,1.3,3.7,3.7):B.g(.2,.55,1.05,S[k]())))+(q.ic&&cheio(q)?[[-1.9,1.05],[-1.2,1.45],[1.7,1.2]].map(a=>B.g(...a,.75,B.cil(0,0,0,.6,.24,B.K.ouro))).join(''):''))}
 const mini=q=>{const i=P.indexOf(q);return auto(q.ic?S[q.ic]():arteP(q,i),46)};
 let ib=false;const iq=()=>ib?baus[cb]:P[cur];
 function icone(){const q=iq(),s=ib?arteB(q):arteP(q,cur);$('ci').innerHTML=auto(s,260,172);
  $('icf').style.setProperty('--f',ib?TB:tema(q)[0]);$('ict').textContent=ib?'Ícone da tarefa':'Ícone do projeto';$('icvt').textContent='Voltar aos ajustes';$('icot').textContent=ib?'Voltar ao baú':'Voltar ao desenho original';$('icn').textContent=q.n;$('icv').hidden=ib||!nuvens(cur);$('ico').hidden=!q.ic;
- $('chao').hidden=ib;if(!ib)$('chaos').innerHTML=Object.entries(CHAOS).map(([k,[n,t]])=>{const F=B.DELTA.chao[k],[c,u]=BASEP[cur]||BASES[cur%6];return`<button type="button" data-ch="${k}" aria-pressed="${chaoP(q)===k}">${auto(F?B.base(9.4,8.6,F.c,F.t,2.8)+F.piso(9.4,8.6)+F.arv(-2.600,-2.600,.3,1.300)+F.bola(2.600,-2.400,.3,1.200):B.base(9.4,8.6,B.K[c],B.K[u],2.8)+B.arv(-2.600,-2.600,.3,1.500)+B.bola(2.600,-2.400,.3,1.200),58,46)}<b>${n}</b><small>${t}</small></button>`}).join('');
+ $('chao').firstElementChild.textContent=ib?'Chão da ilhota':'Chão da ilha';$('chaos').innerHTML=Object.entries(CHAOS).map(([k,[n,t]])=>{const F=B.DELTA.chao[k],[c,u]=BASEP[cur]||BASES[cur%6];return`<button type="button" data-ch="${k}" aria-pressed="${chaoP(q)===k}">${auto(ib?arteB({...q,ch:k}):F?B.base(9.4,8.6,F.c,F.t,2.8)+F.piso(9.4,8.6)+F.arv(-2.600,-2.600,.3,1.300)+F.bola(2.600,-2.400,.3,1.200):B.base(9.4,8.6,B.K[c],B.K[u],2.8)+B.arv(-2.600,-2.600,.3,1.500)+B.bola(2.600,-2.400,.3,1.200),58,46)}<b>${ib&&k==='cor'?'Original':n}</b><small>${t}</small></button>`}).join('');
  $('kit').innerHTML=KIT.map(([t,o])=>`<h3>${t}</h3><div class="card grade">${Object.entries(o).map(([k,n])=>`<button type="button" data-ic="${k}" aria-label="${n}" aria-pressed="${q.ic===k}">${ic(k,46)}</button>`).join('')}</div>`).join('');icones()}
 const TB='#ffdcae';
 const NBASE=[['menta','verde'],['lilas','lilas'],['ouro','areia'],['rosa','rosa'],['ceu','ceu']];
@@ -567,7 +576,7 @@ $('bapaga').onclick=()=>{$('certxt').textContent=`Apagar ${P[cur].n}? Isso não 
 $('apaganao').onclick=()=>{$('certeza').hidden=true;$('apaga').hidden=false;$('bapaga').focus()};$('apagafim').onclick=()=>some(2);
 const troca=k=>{const q=iq();if(k)q.ic=k;else delete q.ic;const y=scrollY;draw();icone();scrollTo(0,y)};
 $('kit').onclick=e=>{const b=e.target.closest('[data-ic]');if(!b)return;const k=b.dataset.ic;troca(k);say(`Ícone trocado: ${b.ariaLabel||b.getAttribute('aria-label')}.`);document.querySelector(`[data-ic="${k}"]`).focus({preventScroll:true})};
-$('chaos').onclick=e=>{const b=e.target.closest('[data-ch]');if(!b)return;const q=P[cur],k=b.dataset.ch,y=scrollY;if(k===(CHAOI[q.ic]||'cor'))delete q.ch;else q.ch=k;guardaL('melpe-chao',chaoT());draw();icone();scrollTo(0,y);say(`Chão trocado: ${CHAOS[k][0]}.`);document.querySelector(`[data-ch="${k}"]`).focus({preventScroll:true})};
+$('chaos').onclick=e=>{const b=e.target.closest('[data-ch]');if(!b)return;const q=iq(),k=b.dataset.ch,y=scrollY;if(k===(CHAOI[q.ic]||'cor'))delete q.ch;else q.ch=k;guardaL('melpe-chao',chaoT());draw();icone();scrollTo(0,y);say(`Chão trocado: ${CHAOS[k][0]}.`);document.querySelector(`[data-ch="${k}"]`).focus({preventScroll:true})};
 $('ico').onclick=()=>{troca();say(ib?'O baú voltou.':'O projeto voltou ao desenho original.')};
 $('lvolta').onclick=()=>go('trilha');
 $('ll').onclick=e=>{const b=e.target.closest('[data-t]');if(b){const[k]=P[cur].l.splice(+b.dataset.t,1);draw();say(`Link ${k.n} retirado.`);$('lnome').focus()}};
@@ -1114,7 +1123,7 @@ let fila=Promise.resolve();
 const refaz=(k,chave,svg,s,r)=>{if(chaves[k]===chave)return;chaves[k]=chave;fila=fila.then(async()=>{if(chaves[k]!==chave)return;const d=await pinta(svg(),s,r);if(d){D[k]=d;mfundo=null;sujo=true}})};
 const comItens=q=>q.p!=null&&P[q.p].id==='foco'&&!P[q.p].ic&&LOJA.some(l=>!l.g&&usa(l));
 const artes=()=>{const rp=roupa('perseu'),rm=roupa('mel'),k=JSON.stringify;
- I.forEach(q=>{const o=q.p!=null?P[q.p]:q.b!=null?baus[q.b]:FAROL;refaz(q.k,q.g?'farol':q.b!=null?'b'+(o.gd?'g':'')+(o.sh?'s':'')+(o.nt?'n':'')+(o.ic||cara(o))+cheio(o):`${o.id||o.arte}|${o.ic||''}|${chaoP(o)}|${done[q.p]>=o.f.length}|${q.p===casa()?LOJA.filter(l=>!l.g&&usa(l)).map(l=>l.k):''}`,()=>q.g?IL.farol():q.b!=null?arteB(o):arteP(o,q.p),comItens(q)?4.5:q.gd?6.6:(q.sh||q.nt)&&q.b!=null?q.s*1.22:q.s)});
+ I.forEach(q=>{const o=q.p!=null?P[q.p]:q.b!=null?baus[q.b]:FAROL;refaz(q.k,q.g?'farol':q.b!=null?'b'+(o.gd?'g':'')+(o.sh?'s':'')+(o.nt?'n':'')+(o.ic||cara(o))+cheio(o)+'|'+chaoP(o):`${o.id||o.arte}|${o.ic||''}|${chaoP(o)}|${done[q.p]>=o.f.length}|${q.p===casa()?LOJA.filter(l=>!l.g&&usa(l)).map(l=>l.k):''}`,()=>q.g?IL.farol():q.b!=null?arteB(o):arteP(o,q.p),comItens(q)?4.5:q.gd?6.6:(q.sh||q.nt)&&q.b!=null?q.s*1.22:q.s)});
  for(const[n,c,r,z]of[['pe',B.PE,rp,.62],['me',B.ME,rm,.52]])for(const f of[0,1])refaz(n+(f?'2':''),k(r),()=>g(0,0,z,B.senta(c,r,{fecha:f})),1);
  for(const n in ENF)refaz(n,'1',()=>ENF[n],1,24);refaz('cubo','1',IL.cubo,6.9);refaz('cristal','1',IL.cristal,6.9);refaz('pedra','1',()=>pedrinha(0,0,1),1,24);refaz('nuvem','1',()=>nuv(0,0,1),1,34);refaz('barco','1',()=>barco(0,0,1,1),1,30)};
 const monta=()=>{if(arru)return;lerI();nomes();artes();mundo();if(vw){mede();if(aberta==null)fecha();else cartao()}};
@@ -1239,16 +1248,16 @@ const MAIOR='ilhotas maiores',
 AQP='arquipélagos',AQF={h:'deitado',v:'em V',p:'em pé'},
 // o mapa que a pessoa arrumou, um trecho para cada formato de tela: "1.52 620x942 p01:-120,40 t01:200,85; ..." (distância até o farol)
 MAPAP='meu mapa',
-// chão escolhido para cada ilha, como "p02: dunas; p03: mangue", em uma linha da aba Perfil. Quem não aparece usa o chão automático
-CHAOP='chão das ilhas',chaoT=()=>P.filter(q=>!q.falta&&CHAOS[q.ch]).map(q=>`${idP(q)}: ${q.ch}`).join('; '),
-chaoL=t=>{for(const q of P)delete q.ch;for(const l of t.split(';')){const[k,c='']=l.split(':').map(v=>v.trim()),h=c.toLowerCase().replace('ã','a'),q=P.find(q=>q.sid===k);if(q&&CHAOS[h])q.ch=h}},
+// chão escolhido para cada ilha ou ilhota, como "p02: dunas; t01: mangue", em uma linha da aba Perfil. Quem não aparece usa o chão automático
+CHAOP='chão das ilhas',chaoT=()=>[...P.filter(q=>!q.falta&&CHAOS[q.ch]).map(q=>`${idP(q)}: ${q.ch}`),...baus.filter(q=>CHAOS[q.ch]).map(q=>`${idT(q)}: ${q.ch}`)].join('; '),
+chaoL=t=>{for(const q of[...P,...baus])delete q.ch;for(const l of t.split(';')){const[k,c='']=l.split(':').map(v=>v.trim()),h=c.toLowerCase().replace('ã','a'),q=[...P,...baus].find(q=>q.sid===k);if(q&&CHAOS[h])q.ch=h}},
 mapaT=m=>Object.entries(m).map(([k,{w,h,l}])=>`${k} ${Math.round(w)}x${Math.round(h)} ${Object.entries(l).map(([i,[x,y]])=>`${i}:${x},${y}`).join(' ')}`).join('; '),
 mapaL=t=>{const m={};for(const p of t.split(';')){const[k,t2,...l]=p.trim().split(/\s+/),a=/^(\d+)x(\d+)$/.exec(t2||'');if(!a||!/^[\d.]+$/.test(k)||+a[1]<200||+a[2]<200||+a[1]>4000||+a[2]>4000)continue;const o={};for(const e of l){const b=/^([\w-]+):(-?\d+),(-?\d+)$/.exec(e);if(b)o[b[1]]=[+b[2],+b[3]]}if(Object.keys(o).length)m[k]={w:+a[1],h:+a[2],l:o}}return m};
 // linhas da aba Perfil que o jogo cria sozinho quando faltam: a explicação de cada uma e o valor de agora.
 // Novidade que só precisa de uma linha nova: basta pôr aqui, e ninguém precisa mexer na planilha
 const LINHASP={[MAIOR]:['Códigos das tarefas com Aumentar tamanho ligado, separados por vírgula.'],[AQP]:['Tarefas que ficam juntas no mapa: o formato e os códigos. Um ponto e vírgula separa um arquipélago do outro.'],
 [MAPAP]:['O lugar das ilhas que você arrumou no botão Reorganizar, um trecho para cada formato de tela. Vazio usa a arrumação automática.',()=>mapaT(MAPA.meu)],
-[CHAOP]:['O chão que você escolheu para cada ilha, como p02: dunas; p03: mangue. As opções são cor, sertao, dunas e mangue. Quem não aparece usa o chão automático.',()=>chaoT()]};
+[CHAOP]:['O chão que você escolheu para cada ilha ou ilhota, como p02: dunas; t01: mangue. As opções são cor, sertao, dunas e mangue. Quem não aparece usa o chão automático.',()=>chaoT()]};
 // versão mínima do código da planilha (VERSAO, em planilha/Codigo.gs). Se a da pessoa for mais antiga, aparece o aviso
 const PRECISA=4,VERP='melpe-versao',AVIP='melpe-avisado';let aceita=false,gsNovo='';
 async function versaoP(){const c=pega(CON),g=pega(VERP);let v=g&&g.u===c.u?+g.v||0:0;

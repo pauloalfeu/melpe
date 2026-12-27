@@ -129,7 +129,7 @@ O app cria sozinho as linhas da aba Perfil que faltam (lista `LINHASP`, em `joga
 
 O botão Reorganizar guarda o lugar das ilhas na linha `meu mapa`, um trecho para cada formato de tela, como `1.52 620x942 p01:-120,40 t01:200,85`. São as distâncias até o farol. Vazio, vale a arrumação automática. Se a planilha não tem essa linha, a arrumação fica só no aparelho.
 
-O chão escolhido para cada ilha (sertão, dunas, mangue ou a cor de sempre) fica na linha `chão das ilhas`, como `p02: dunas; p03: mangue`. Quem não aparece usa o chão automático: os ícones Pedra Furada, Toca das pinturas, Dunas e Manguezal já trazem o deles. Se a planilha não tem essa linha, a escolha fica só no aparelho.
+O chão escolhido para cada ilha ou ilhota (sertão, dunas, mangue ou o de sempre) fica na linha `chão das ilhas`, como `p02: dunas; t01: mangue`. Na ilhota compartilhada e na do Notion, o chão muda só o topo e a planta. Quem não aparece usa o chão automático: os ícones Pedra Furada, Toca das pinturas, Dunas e Manguezal já trazem o deles. Se a planilha não tem essa linha, a escolha fica só no aparelho.
 
 Regras que evitaram problemas:
 - **Colunas achadas pelo nome**, não pela posição. Dá para reordenar as colunas sem quebrar o app.
