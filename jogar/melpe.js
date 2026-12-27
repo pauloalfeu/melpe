@@ -253,9 +253,56 @@ dna:()=>`<g transform="rotate(24 0 -2.500)">${[-4.700,-4.100,-3.300,-2.700,-1.50
 prontuario:()=>ex(rr(-1.500,-3.800,3,3.800,.25),AZ,pa('M-1.200-3.400H1.200V-.3H-1.200z',BR)+pa(rr(-.7,-4.050,1.400,.7,.15),CZ)+cruz(0,-2.500,.45,C2)+ln('M-.8-1.500H.8M-.8-.95H.4',LI,.18)),
 frasco:()=>cil(0,0,0,.95,1.900,['#ffd9a0','#f0a95a','#c97a3a'])+cil(0,0,.4,.96,.95,K.neve)+cruz(0,-.35,.34,C2)+cil(0,0,1.900,1.030,.6,K.neve)});
 
+// ---------- Delta do Parnaíba e Piauí: ícones
+const DELTA=(()=>{
+const BA=['#ffc79a','#e58f62','#b45c48'],B2=['#f3a877','#cf7550','#984a42'],VM='#a83a34';
+const at=(x,y,z,k,c)=>{const p=q(x,y,z);return g(p[0],p[1],k,c)};
+const slab=(x,y,z,e,d,c,esc,dentro='',n=36)=>{let s='';for(let i=0;i<n;i++)s+=fE(x,y-e+e*i/n,z,`<path d="${d}" fill="${esc}"/>`);return s+fE(x,y,z,`<path d="${d}" fill="${c}"/>${dentro}`)};
+const cacto=(x,y,z,k)=>at(x,y,z,k,ln('M0 0V-2.6M0-.9H-.8V-1.9M0-1.3H.8V-2.2','#6fb68a',.5)+ln('M.13 0V-2.6M.93-1.4V-2.2M-.67-1V-1.9','#468a7c',.2));
+const tufo=(x,y,z,k)=>at(x,y,z,k,pa('M-.7 0-.9-.8-.3-.4 0-1.1.3-.4.9-.8.7 0z','#6fb68a')+pa('M0 0V-1.1L.3-.4.9-.8.7 0z','#468a7c'));
+const carn=(x,y,z,k,h=5)=>{let f='';const leque=(a,r,c,c2)=>{const P=[];for(let i=0;i<=12;i++){const t=(-62+124*i/12)*Math.PI/180,R=i%2?.78:1.15;P.push([R*Math.cos(t),R*Math.sin(t)])}
+ return`<g transform="rotate(${a}) translate(${r} 0)"><path d="M${-r} 0H.1" stroke="#468a7c" stroke-width=".1"/>${pa('M0 0L'+P.map(p=>p.map(v=>v.toFixed(2)).join(' ')).join('L')+'z',c)}${pa('M0 0L'+P.slice(6).map(p=>p.map(v=>v.toFixed(2)).join(' ')).join('L')+'z',c2)}</g>`};
+ for(const a of[50,130,15,165])f+=leque(a,.75,'#5fa886','#3d8078');for(const a of[-18,198,-60,240])f+=leque(a,.85,'#8fcf94','#5fa886');f+=leque(-90,.8,'#b9e6a4','#7cc08d')+leque(-38,.35,'#a9dc9c','#6fb68a')+leque(218,.35,'#a9dc9c','#6fb68a');
+ let an='';for(let i=0;i<5;i++)an+=ln(`M-.24 ${-.35-i*.36}L.24 ${-.2-i*.36}`,'#8d5145',.09);
+ return at(x,y,z,k,pa(`M-.27 0-.15 ${-h}H.15L.27 0z`,'#dcae86')+pa(`M.03 0V${-h}H.15L.27 0z`,'#9c6753')+an+`<g transform="translate(0 ${-h-.1})">${f}</g>`)};
+const guara=k=>g(0,0,k,el(.1,0,1.3,.35,IN,'opacity=".18"')+ln('M-.1-1.7V-.9L.1 0H.5M.45-1.7 .6-.9.5 0H.9','#d9767c',.16)
+ +pa('M-2.2-1.7Q-1.4-3.4.2-3.3 1.3-3.2 1.35-2.4 1.2-1.4.1-1.35-1-1.3-2.2-1.7z','#ee5347')
+ +pa('M.4-2.3Q1.6-2.7 1.35-3.7 1.05-4.9 2-5.1 2.7-5.1 2.6-4.5 2.2-4.5 2.15-4.1 2.4-2.6 1.1-1.9z','#f4695a')
+ +ln('M2.5-4.72Q3.8-4.6 4-3.3','#7a4a5c',.22)+ci(2.12,-4.72,.13,IN)
+ +pa('M-2.2-1.7Q-1.2-2.9.1-2.8.8-2.6.7-2.1.2-1.5-.8-1.6z','#c93a40')+pa('M-2.2-1.7Q-1.7-2.25-1.3-2.4L-.9-1.62z',IN)+ln('M-.7-2.2Q0-2.5.5-2.3','#ee5347',.12));
+const mangue=(x,y,z,k)=>at(x,y,z,k,ln('M0-2.4Q-1.5-1.8-1.7 0M0-2.2Q-.8-1.4-.8.25M0-2.2Q.1-1 .1.35M0-2.2Q.9-1.4 1 .2M0-2.4Q1.6-1.8 1.8-.05','#a8674f',.24)+ln('M.12-2.2Q1-1.4 1.1.2M.1-2.4Q1.7-1.8 1.9-.05','#7a4540',.1)+ln('M0-2.2V-3.4M0-2.6-1-3.6M0-2.6 1-3.6','#a8674f',.32)
+ +ci(-1.5,-3.9,1.05,'#5fa886')+ci(1.5,-3.9,1.05,'#468a7c')+ci(0,-4.5,1.45,'#6fb68a')+ci(-1,-4.3,.95,'#8fcf94')+ci(-.2,-5,.85,'#a9dc9c')+ci(1,-4.5,.7,'#5fa886'));
+
+const lago=d=>pa(d,'#fff8e6','stroke="#fff8e6" stroke-width=".35" stroke-linejoin="round"')+pa(d,'#5cc3cf'),VAL=['#f0cf8c','#d9ab62','#a9784a'],
+dome=(x,y,z,k)=>at(x,y,z,k,pa('M-2.3 0Q-2.5-2.6 0-2.8 2.5-2.6 2.3 0 1.4.95 0 1-1.4.95-2.3 0z',BA[1])+pa('M-2.3 0Q-2.5-2.6 0-2.8-.9-1.6-.5.98-1.6.8-2.3 0z',BA[0])+pa('M2.3 0Q2.5-2.6.9-2.65 1.9-1.4 1.2.8 1.9.5 2.3 0z',BA[2])+ln('M-.7-2.7-.9-1.9.1-1.5 1-1.9.8-2.6M-.9-1.9-1.9-1.5-2.3-1.6M.1-1.5V-.6L-.9-.1-1.8-.5-1.9-1.5M.1-.6 1.1-.2 1.9-.6 1.8-1.5 1-1.9M-.9-.1V.85M1.1-.2V.8M-1.8-.5-2.3-.3M1.9-.6 2.3-.5',B2[2],.12,'opacity=".75"')),
+torre=(x,y,h,r)=>{let s='',z=0,i=0;while(z<h){const e=.75,k=i%2*.16;s+=pr(chf(x-r+k,y-r+k,2*r-2*k,2*r-2*k,r*.55),z,z+e,i%2?B2:BA);z+=e;i++}return s},
+sombra=(x,y,a,b)=>el(x,y,a,b,IN,'opacity=".18"');
+const ico={
+furada:()=>{const o='M-3.5 0L-3.55-2.2-3-3.9-2.2-5.2-.9-6.1.7-6.2 2-5.3 2.9-4 3.2-2.3 3.6 0z',h='M.1-5-1.1-4.4-1.6-3-1.1-1.7.1-1.2 1.3-1.7 1.8-3 1.3-4.4z';
+ return slab(0,0,0,.75,o+h,BA[1],BA[2],pa('M-3.5 0-3.52-1L-1.05-1.1 .15-.7 1.4-1.1 3.4-1 3.6 0z','#cf7550')+pa('M-3-3.9-2.2-5.2-.9-6.1.7-6.2 2-5.3 1.3-5.2 .1-5.5-1.2-5-1.9-4.1z',BA[0])+pa('M2-5.3 2.9-4 3.2-2.3 2.3-2.6 2.1-4z','#d27a55')+ln('M-3.3-2.4-1.9-2.6M2-2.1 3-1.9M-2.6-3.4-1.8-3.5','#cf7550',.14),24)},
+toca:()=>{const t=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${c}</g>`,L=(d,w=.17)=>ln(d,VM,w),
+ cap=pa('M-1.1 0V-.45Q-1.2-1.1-.3-1.1H.6L.75-1.35 1.4-1.25Q1.6-.8 1.1-.7L.8 0H.55L.5-.4H-.7L-.8 0z',VM),vea=pa('M-1-.6Q0-1 .7-.75L1-1.4 1.45-1.3 1.05-.5.8-.4.85.3H.7L.5-.3H-.6L-.75.3H-.9z',VM)+L('M1.1-1.4 1-2M1.1-1.7 1.4-2',.1),
+ hom=b=>ci(0,-1.5,.2,VM)+L('M0-1.3V-.6L-.3 0M0-.6.3 0'+b);
+ return pr(chf(-3.4,-3,6.4,2.4,.5),0,4.7,['#ffd9ae','#f9c799','#b45c48'])+fE(-.15,-.6,-.1,t(-1.7,-.5,1,cap)+t(.7,-1.9,.95,vea)+t(1.95,-.5,.9,hom('M-.5-1.5 0-1.1.5-1.5'))+t(-.15,-.5,.9,hom('M-.5-.8 0-1.1.6-1.2'))+t(.9,-.45,.9,hom('M-.6-1.2 0-1.1.5-.8'))+t(-1.5,-2.25,.8,hom('M-.5-1.5 0-1.1.5-1.5')))
+ +pr([[-3.9,-3.3],[2.9,-3.4],[3.6,-2.4],[3.4,-.4],[2,0],[.4,-.35],[-1.6,.05],[-3.7,-.3]],4.4,5.3,B2)+pr([[-3.2,-3.1],[2.2,-3.1],[2.8,-2],[2.4,-.8],[-.4,-.6],[-2.9,-.9]],5.3,5.9,BA)+tufo(-1.6,-1.6,5.9,.8)+tufo(1,-1.8,5.9,.7)},
+dunas:()=>pa('M-5.8.2Q-4-3.8-1.7-4.6 .2-4.2 1.6-2.6 .8 0-1.4.4-3.6.6-5.8.2z','#fff3d6')+pa('M-1.7-4.6Q.2-4.2 1.6-2.6 3-1.9 3.6-.4 1.600.5-.8.35-1.8-1.6-.9-3-1.1-4-1.7-4.6z','#e2b083')+pa('M-.4.1Q1.4-2 2.6-4.1 4.1-3.4 5.9.2 4.600 1 3.2 1 1.4.7-.4.1z','#fff3d6')+pa('M2.6-4.1Q4.1-3.4 5.9.2 4.600 1 3.2 1 2.4.1 3.1-1.3 3.6-2.6 2.6-4.1z','#e2b083')+lago('M-3.9 1.2Q-2.4.3-.4.5 1.3.8 1 1.600-.2 2.300-2 2.100-4.200 2-3.9 1.2z')+ln('M-2.7 1.2H-1.2M-.9 1.6H.1','#bdeef0',.14),
+mangue:()=>mangue(-1.9,-1.5,0,1)+mangue(1.5,-1.7,0,1.15)+at(1.1,1.5,0,.62,guara(1)),
+sete:()=>torre(-2,-2.2,5.2,.95)+torre(.3,-2.6,3.7,.85)+pr(chf(-2.6,-2.9,3.7,1.5,.4),4.6,5.4,BA)+torre(2.4,-2,2.3,.75)+dome(-.2,.9,.05,1.05),
+carnaubal:()=>carn(-2.2,-1.4,0,.95,4.4)+carn(0,-1.3,0,1.1,5.4)+carn(1.9,-1.500,0,.9,3.900)+tufo(-.6,.6,0,.8)+tufo(1.200,.4,0,.7),
+guara:()=>guara(1),
+uca:()=>sombra(0,.1,2.900,.6)+[1,-1].map(s=>`<g transform="scale(${s} 1)">${ln('M1.2-.9 2.2-1.35 2.9-.2M1.2-.7 2-.85 2.5.15M1.1-.5 1.6-.4 1.9.35','#c94f4a',.26)}${ln('M1.1-1.3 1.9-2 1.8-2.6','#c94f4a',.36)}${pa('M1.2-2.7Q1-4 2.1-4.3L1.95-3.4 2.75-4Q3.1-2.8 2.2-2.4 1.5-2.2 1.2-2.7z','#ef8073')}${pa('M2.75-4Q3.1-2.8 2.2-2.4 1.8-2.3 1.5-2.4 2.4-2.7 2.75-4z','#c94f4a')}</g>`).join('')
+ +pa('M-1.7-1.2Q-1.6-2.3 0-2.35 1.6-2.3 1.7-1.2 1.2 0 0 0-1.2 0-1.7-1.2z','#7f93d6')+pa('M1.7-1.2Q1.2 0 0 0-1.2 0-1.6-.9 0-.2 1.65-1.5z','#5f6db4')+ln('M-1.1-1.75Q-.7-2.05-.2-2.08','#b9c5f0',.16)+ln('M-.5-2.2V-2.8M.5-2.2V-2.8','#5f6db4',.16)+ci(-.5,-2.9,.28,'#fff')+ci(.5,-2.9,.28,'#fff')+ci(-.46,-2.88,.16,IN)+ci(.54,-2.88,.16,IN)+ln('M-.4-.9Q0-.6.4-.9',IN,.13),
+caju:()=>pa('M-1.500-.95Q-1.700.1-.6.25.7.45 1.200-.35 1.500-1 .9-1.250.5-1.100.1-.95-.6-1.300-1.500-.95z','#8a7a8e')+pa('M-1.300-.3Q-.3.1 1.250-.85 1.300-.5 1.200-.35.7.45-.6.25-1.200.1-1.300-.3z','#5f5070')+pa('M-.6-4.300Q0-4.600.6-4.300 1.050-3.300 1.500-2.100 1.700-1.100.7-.95 0-.75-.7-.95-1.700-1.100-1.500-2.100-1.050-3.300-.6-4.300z','#f0604f')+pa('M-.6-4.300Q-.3-4.450-.1-4.450-.7-2.600-.45-.88-.6-.9-.7-.95-1.700-1.100-1.500-2.100-1.050-3.300-.6-4.300z','#ffb04f')+pa('M.6-4.300Q1.050-3.300 1.500-2.100 1.700-1.100.7-.95.5-.87.35-.85 1-2.600.3-4.430.5-4.400.6-4.300z','#c43f45')+ln('M0-4.450V-5','#8d5145',.2)+pa('M0-4.800Q.9-6 2-5.600 1.500-4.500 0-4.800z',VE)+pa('M0-4.800Q1-5.150 2-5.600 1.500-4.500 0-4.800z','#468a7c'),
+capivara:()=>sombra(0,.05,2.400,.5)+pa('M-1.5-1H-.8V.1H-1.5zM.5-1H1.2V.1H.5z','#8d5145')+pa('M-1.1-.9H-.4V.25H-1.1zM.9-.9H1.6V.25H.9z','#a5664e')+pa('M-2.1-1.3Q-2.2-3-.5-3.05H1.1L2-1.6Q1.9-.5.9-.5H-1.2Q-2.1-.5-2.1-1.3z','#c98a61')+pa('M-2.1-1.3Q-.5-.7 2-1.6 1.9-.5.9-.5H-1.2Q-2.1-.5-2.1-1.3z','#a5664e')+pa('M.7-2.3Q.6-3.8 1.7-3.9H2.6Q3.5-3.8 3.5-3V-2.5Q3.4-1.9 2.7-1.9H1.7Q.8-1.8.7-2.3z','#dca077')+pa('M2.7-3.85Q3.5-3.7 3.5-3V-2.5Q3.4-1.9 2.7-1.9 2.4-2.9 2.7-3.85z','#a5664e')+pa('M.9-3.5Q.8-4.4 1.3-4.4 1.8-4.2 1.6-3.7z','#8d5145')+ci(2,-3.2,.17,IN)+ci(3.2,-3.3,.1,IN)+ln('M2.7-2.3H3.2',IN,.1),
+opala:()=>pa('M0 .2-1.5-1.5-1.1-2.7 0-3.3 1.2-2.7 1.6-1.5z','#cfe6f7')+pa('M-1.5-1.5-1.1-2.7-.5-1.7z','#9fe3dc')+pa('M-1.1-2.7 0-3.3.1-2.4-.5-1.7z','#fff')+pa('M0-3.3 1.2-2.7.7-1.7.1-2.4z','#ffd0d6')+pa('M1.2-2.7 1.6-1.5.7-1.7z','#c9a7ee')+pa('M-.5-1.7.1-2.4.7-1.7.1-1.2z','#ffe9a3')+pa('M-1.5-1.5-.5-1.7 0 .2z','#7cc9e6')+pa('M-.5-1.7.1-1.2 0 .2z','#8ee0b8')+pa('M.1-1.2.7-1.7 0 .2z','#ffb59a')+pa('M.7-1.7 1.6-1.5 0 .2z','#9a7fd6')+pa('M1.700-3.500l.16.44.44.16-.44.16L1.700-2.300l-.16-.44-.44-.16.44-.16z','#fff'),
+pote:()=>sombra(.1,.1,1.800,.45)+pa('M-.9 0Q-2.1-1.1-1.9-2.4-1.6-3.4-.75-3.7L-.95-4.3H.95L.75-3.7Q1.6-3.4 1.9-2.4 2.1-1.1.9 0 0 .4-.9 0z','#dd8458')+pa('M-.9 0Q-2.1-1.1-1.9-2.4-1.6-3.4-.75-3.7L-.95-4.3H-.4L-.3-3.700Q-1.200-1.800-.4.19-.7.1-.9 0z','#f7b98a')+pa('M.9 0Q2.1-1.1 1.9-2.4 1.6-3.4.75-3.7L.95-4.3H.5L.45-3.700Q1.300-1.800.4.19.7.1.9 0z','#a9553f')+ln('M-1.800-2.700Q0-2.200 1.800-2.700M-1.700-1.250Q0-.750 1.700-1.250','#fff3dd',.15)+ln('M-1.650-1.650-1.250-2.350-.8-1.350-.35-2.200.1-1.200.6-2.200 1.050-1.350 1.400-2.350 1.650-1.650','#fff3dd',.18)+el(0,-4.3,.95,.32,'#f7b98a')+el(0,-4.280,.7,.21,'#6f3638')};
+return ico})();
+Object.assign(ICO,DELTA);
+
 return{agua,soDentro,C,q,pt,mix,pol,g,pr,con,cx,cil,pir,cone,fE,fD,placa,porta,K,base,arv,bola,palma,nuv,gato,PE,ME,IL,ENF,barco,pedrinha,chf,ln,ICO,GF,UI,senta,deitado,cabeca,supino0,puxada0,tenis0}})();
 const P=Array.from({length:10},()=>({n:'',cor:'roxo',l:[],f:[['','',[]]]}));
-const KIT=[['Academia',{esteira:'Esteira',halter:'Halter',barra:'Barra',kettle:'Kettlebell',banco:'Banco',puxador:'Puxador',anilha:'Anilha',tenis:'Tênis',luva:'Luva de boxe',tapete:'Colchonete',corda:'Corda',garrafa:'Garrafa',crono:'Cronômetro',balanca:'Balança',medalha:'Medalha'}],
+const KIT=[['Delta e Piauí',{furada:'Pedra Furada',toca:'Toca das pinturas',dunas:'Dunas e lagoas',mangue:'Manguezal',sete:'Sete Cidades',carnaubal:'Carnaubal',guara:'Guará',uca:'Caranguejo-uçá',caju:'Caju',capivara:'Capivara',opala:'Opala',pote:'Pote de barro'}],
+['Academia',{esteira:'Esteira',halter:'Halter',barra:'Barra',kettle:'Kettlebell',banco:'Banco',puxador:'Puxador',anilha:'Anilha',tenis:'Tênis',luva:'Luva de boxe',tapete:'Colchonete',corda:'Corda',garrafa:'Garrafa',crono:'Cronômetro',balanca:'Balança',medalha:'Medalha'}],
 ['Compras e comida',{carrinho:'Carrinho de compras',sacola:'Sacola',cesta:'Cesta',loja:'Loja',pao:'Pão',maca:'Maçã',morango:'Morango',cenoura:'Cenoura',leite:'Leite',ovo:'Ovo',queijo:'Queijo',pizza:'Pizza',hamburguer:'Hambúrguer',sorvete:'Sorvete',bolo:'Bolo',xicara:'Café',taca:'Taça'}],
 ['Casa e cuidados',{casa:'Casa',leito:'Cama',sofa:'Sofá',chuveiro:'Chuveiro',vassoura:'Vassoura',panela:'Panela',maquina:'Máquina de lavar',geladeira:'Geladeira',chave:'Chave',relogio:'Despertador',remedio:'Remédio',cofrinho:'Cofrinho',coracao:'Coração'}],
 ['Trabalho',{computador:'Computador',celular:'Celular',calendario:'Calendário',lista:'Lista',carta:'Carta',lapis:'Lápis',dinheiro:'Dinheiro',cartao:'Cartão',caixa:'Caixa',grafico:'Gráfico',maleta:'Maleta',lampada:'Lâmpada',foguete:'Foguete',martelo:'Martelo'}],
@@ -334,8 +381,10 @@ const bandeira=(x,y)=>`<path d="M${x} ${y}v-3.6" stroke="#33295c" stroke-width="
 const VAGA={farol:[-9,.4],torre:[-6.4,-1.5],casinha:[6.4,-1.3],arranhador:[9.2,.5],fonte:[-5.4,2.8],tunel:[5.4,3],almofada:[-2.6,3],cama:[2.4,3.2],novelo:[0,5.6],ratinho:[-2.9,5],sache:[2.9,5]},
 FAZ={farol:[.1,-5.4],torre:[-5.7,-2.8],casinha:[5.7,-2.6],arranhador:[-10.3,-.3],fonte:[10.2,.3],tunel:[-7.2,2.9],almofada:[7.2,3],cama:[-3.3,5.3],novelo:[.2,7],ratinho:[-.3,4.7],sache:[3.7,5.4]};
 const itens=(T,z)=>LOJA.filter(o=>!o.g&&usa(o)).sort((a,b)=>T[a.k][1]-T[b.k][1]).map(o=>[T[o.k][1],B.g(...T[o.k],z,S[o.k]())]);
+// paisagens ocupam a ilha quase toda: [x, y, largura, altura]
+const CENA={furada:[-.3,2.2,8.200,7.600],toca:[.2,2,9,8.200],dunas:[0,1.700,11.500,7],mangue:[0,1.900,9.500,7.800],sete:[0,2.300,8.600,7.800],carnaubal:[0,1.600,9,8.400]};
 function arteP(q,i){const{base,arv,bola,K}=B;let s;
- if(q.ic&&S[q.ic]){const[c,t]=BASEP[i]||BASES[i%6];s=base(9.4,8.6,K[c],K[t],2.8)+arv(-3.8,-1.9,.3,1.15)+arv(-3.3,-3.2,.3,.9)+emPe(q.ic,0,.5,7,6.4)+bola(3.7,-2.6,.3,1)}
+ if(q.ic&&S[q.ic]){const[c,t]=BASEP[i]||BASES[i%6],e=CENA[q.ic];s=base(9.4,8.6,K[c],K[t],2.8)+(e?arv(-4,-1.3,.3,.8)+arv(3.7,-3.3,.3,.8)+emPe(q.ic,...e)+bola(3.8,.9,.3,.8):arv(-3.8,-1.9,.3,1.15)+arv(-3.3,-3.2,.3,.9)+emPe(q.ic,0,.5,7,6.4)+bola(3.7,-2.6,.3,1))}
  else if(q.id==='cirurgico')s=base(9.4,8.6,K.ceu,K.menta,2.8)+arv(-3.9,-1.700,.3,1.2)+arv(3.9,-1.300,.3,1)+B.g(0,-1.300,1.300,S.hospital())
  else if(q.id==='foco'){const c=LOJA.some(o=>!o.g&&usa(o));s=c?base(15.4,14.2,K.menta,K.verde,2.8)+arv(-6.6,-4)+arv(-5.6,-5.4,.3,1.1)+arv(4.5,-6.2)+arv(6.2,-5.4,.3,.8)+B.g(0,-2.900,.98,CASAF)+itens(VAGA,1).map(a=>a[1]).join(''):base(9.6,8.6,K.menta,K.verde,2.8)+arv(-3.8,-1.6)+arv(-3.3,-3.1,.3,1.1)+arv(3.7,-2.9,.3,.9)+B.g(0,-.7,1,CASAF)+B.g(-4.9,.9,.62,S.novelo())+bola(3.9,1.6,.3,.8)}
  else if(i===0)s=B.IL.gastos();
