@@ -125,6 +125,8 @@ Cada aba é uma tabela, a primeira linha tem os nomes das colunas e cada linha t
 | Focos | Focos concluídos | `id` |
 | Diário | Anotações | `id` |
 
+O app só preenche preferências que já têm linha na aba Perfil. O arquipélago (tarefas juntas no mapa) usa a linha `arquipélagos`, com um valor como `deitado: t02, t03, t04`. Os formatos são deitado, em V e em pé.
+
 Regras que evitaram problemas:
 - **Colunas achadas pelo nome**, não pela posição. Dá para reordenar as colunas sem quebrar o app.
 - **O código da linha carrega o parentesco.** `p01f02s03` é o passo 3 da fase 2 do projeto 1.
