@@ -7,6 +7,15 @@ O ícone em uso é o que está em `jogar/` (`icone-180.png`, `icone-192.png` e `
 | <img src="2026-12-27-caderno/icone-192.png" width="96" alt="O Perseu e a Mel, um caderno branco atrás e o nome Melpe"> | [Caderno](2026-12-27-caderno/) | 27/12/2026 | hoje |
 | <img src="2026-12-26-farol/icone-192.png" width="96" alt="O Perseu e a Mel na frente de uma ilha com um farol"> | [Farol](2026-12-26-farol/) | 26/12/2026 | 27/12/2026 |
 
+## Propostas guardadas
+
+Desenhos prontos que ainda não foram usados. A pasta de cada um tem os três tamanhos do app, uma versão grande e o desenho em SVG.
+
+| Ícone | Nome | Criado em |
+| --- | --- | --- |
+| <img src="propostas/limpo/icone-192.png" width="96" alt="O Perseu, a Mel e o nome Melpe, no fundo pêssego"> | [Limpo](propostas/limpo/) | 27/12/2026 |
+| <img src="propostas/piaui-caderno/icone-192.png" width="96" alt="Ilha com carnaúba, caneta e um caderno com pintura rupestre na capa"> | [Ilha do Piauí com caderno](propostas/piaui-caderno/) | 27/12/2026 |
+
 ## Para trocar o ícone
 
 1. Crie uma pasta aqui com a data e o nome, e coloque nela o ícone novo nos três tamanhos.
