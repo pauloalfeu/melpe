@@ -918,15 +918,15 @@ $('fnova').onsubmit=e=>{e.preventDefault();const n=$('nnome').value.trim().repla
  const id=$('tideia').checked,i=P.length;nasce({n,cor:CORS[i%6],arte:i%5,...(id?{k:4}:{}),f:id?[['Juntar referências','Ver exemplos ajuda a ideia a ganhar forma.',['Salve três exemplos','Anote o que gostou em cada um']],['Listar possibilidades','Vale ideia ruim também.',['Escreva cinco caminhos em uma frase cada']],['Escolher um caminho','Um só, por enquanto.',['Risque os que não animam','Fique com um']],['Fazer um teste pequeno','Só para sentir se funciona.',['Faça a menor versão possível','Anote o que aprendeu']],['Montar as próximas fases','A ideia está pronta para virar projeto.',['Liste o que falta','Divida em passos de cinco minutos']]]:[['Definir o objetivo','Saber quando está pronto.',['Escreva o resultado em uma frase']],['Dividir em passos','Passo curto é passo feito.',['Liste tudo o que falta','Quebre em partes de cinco minutos']],['Dar o primeiro passo','O mais fácil da lista.',['Escolha o menor','Faça agora']],['Terminar e revisar','Falta pouco.',['Confira o que ficou faltando','Comemore com o Perseu e a Mel']]]});
  Object.assign(P[i],MAPA.novoLugar(),{nova:1,novo:1});cur=gi=i;sel=0;pos='casa';go('mapa');say(`${n} nasceu no mapa!`)};
 document.querySelectorAll('[data-mapa]').forEach(b=>b.onclick=()=>go('mapa'));
-/* caverna do sono: só faz conta, não guarda nada */
-const GS={m:'agora',lat:15},hmG=m=>{m=(Math.round(m)%1440+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},durG=n=>{const m=n*90;return(m/60|0)+'h'+(m%60||'')};
+/* caverna do sono: a única coisa guardada é o tempo para pegar no sono */
+const GS={m:'agora',lat:15},latG=v=>{GS.lat=Math.max(0,Math.min(30,v));guardaL('melpe-sono',GS.lat);grutaT()},hmG=m=>{m=(Math.round(m)%1440+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},durG=n=>{const m=n*90;return(m/60|0)+'h'+(m%60||'')};
 function grutaT(){const a=GS.m==='agora',d=new Date,ag=d.getHours()*60+d.getMinutes(),[h,mi]=($('ghora').value||'07:00').split(':').map(Number);document.querySelectorAll('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm===GS.m));$('glh').hidden=a;$('glat').textContent=GS.lat+' min';$('gmenos').disabled=GS.lat<=0;$('gmais').disabled=GS.lat>=30;
  const t=a?`Agora são ${hmG(ag)}. Acorde às:`:`Para acordar às ${hmG(h*60+mi)}, deite às:`;if($('gtit').textContent!==t)$('gtit').textContent=t;
  $('gres').innerHTML=(a?[1,2,3,4,5,6]:[6,5,4,3,2,1]).map(n=>`<li${n>4?' class="bom"':''}><b>${hmG(a?ag+GS.lat+n*90:h*60+mi-GS.lat-n*90)}</b><span>${n} ${n>1?'ciclos':'ciclo'} · ${durG(n)}</span></li>`).join('')}
 function abreGr(){if(!$('gcena').firstChild){const D=B.DELTA,z=(x,y,t,d)=>`<g transform="translate(${x} ${y})"><text class="zz" style="animation-delay:${d}s" font-size="${t}" font-weight="600" fill="#fff1dc">z</text></g>`,e=[[-13,-6.500,.13],[-10.500,-3.200,.09],[-15.500,-2,.1],[9,-6.300,.1],[12.500,-3.600,.13],[15.500,-6.800,.09],[-7.800,-7.200,.1],[6.900,-3.500,.08]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="#fff"/>`).join(''),v=[[-9,1.500],[8.500,2.200],[-12.500,4],[11.500,-.5],[5.500,5.500],[-6.500,5.800]].map((a,i)=>`<g class="vl" style="animation-delay:-${i*.7}s"><circle cx="${a[0]}" cy="${a[1]}" r=".5" fill="#ffe08a" opacity=".25"/><circle cx="${a[0]}" cy="${a[1]}" r=".17" fill="#fff3b0"/></g>`).join('');
  $('gcena').innerHTML=`<svg viewBox="-10 -8.600 20 15.400" preserveAspectRatio="xMidYMid ${innerWidth>560?'meet':'slice'}"><path transform="translate(-18.300 .700)" d="M10.900-6.900A2.100 2.100 0 1 0 13.300-4.300 1.800 1.800 0 0 1 10.900-6.900z" fill="#ffe9a3"/>${e}${D.gruta()}<g transform="translate(-3.300 3.100) scale(-1.050 1.050)"><g class="re">${D.dorme()}</g></g><g transform="translate(-.8 3.800) scale(.95)"><g class="re b">${D.dorme('#d9a06f','#b37453','#e8b78a')}</g></g>${z(-6.300,.6,1.200,0)}${z(-6.300,.6,1.600,-2.100)}${z(2.300,1.500,1.100,-1)}${z(2.300,1.500,1.500,-3.100)}${v}</svg>`}
  grutaT();go('gruta');$('gruta').querySelector('h2').focus({preventScroll:true})}
-document.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{GS.m=b.dataset.gm;grutaT()});$('ghora').oninput=grutaT;$('gmenos').onclick=()=>{GS.lat=Math.max(0,GS.lat-5);grutaT()};$('gmais').onclick=()=>{GS.lat=Math.min(30,GS.lat+5);grutaT()};
+document.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{GS.m=b.dataset.gm;grutaT()});$('ghora').oninput=grutaT;$('gmenos').onclick=()=>latG(GS.lat-5);$('gmais').onclick=()=>latG(GS.lat+5);
 setInterval(()=>{if(M.dataset.v==='gruta'&&GS.m==='agora')grutaT()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M.dataset.v==='gruta')grutaT()});
 $('menu').onclick=e=>{const b=e.target.closest('button[data-v]');if(b){go(b.dataset.v);$(b.dataset.v).querySelector('h2').focus({preventScroll:true})}};
 $('loja').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const o=LOJA.find(o=>o.k===b.dataset.l);
@@ -1310,13 +1310,16 @@ MAPAP='meu mapa',
 // chão escolhido para cada ilha ou ilhota, como "p02: dunas; t01: mangue", em uma linha da aba Perfil. Quem não aparece usa o chão automático
 CHAOP='chão das ilhas',chaoT=()=>[...P.filter(q=>!q.falta&&CHAOS[q.ch]).map(q=>`${idP(q)}: ${q.ch}`),...baus.filter(q=>CHAOS[q.ch]).map(q=>`${idT(q)}: ${q.ch}`)].join('; '),
 chaoL=t=>{for(const q of[...P,...baus])delete q.ch;for(const l of t.split(';')){const[k,c='']=l.split(':').map(v=>v.trim()),h=c.toLowerCase().replace('ã','a'),q=[...P,...baus].find(q=>q.sid===k);if(q&&CHAOS[h])q.ch=h}},
+// último tempo para pegar no sono usado na caverna, em minutos, de 0 a 30. Vazio vale 15
+SONOP='tempo para pegar no sono',sonoL=v=>{const t=String(v??'').trim();return/^\d+([.,]\d+)?$/.test(t)?Math.max(0,Math.min(30,Math.round(parseFloat(t)/5)*5)):15},
 mapaT=m=>Object.entries(m).map(([k,{w,h,l}])=>`${k} ${Math.round(w)}x${Math.round(h)} ${Object.entries(l).map(([i,[x,y]])=>`${i}:${x},${y}`).join(' ')}`).join('; '),
 mapaL=t=>{const m={};for(const p of t.split(';')){const[k,t2,...l]=p.trim().split(/\s+/),a=/^(\d+)x(\d+)$/.exec(t2||'');if(!a||!/^[\d.]+$/.test(k)||+a[1]<200||+a[2]<200||+a[1]>4000||+a[2]>4000)continue;const o={};for(const e of l){const b=/^([\w-]+):(-?\d+),(-?\d+)$/.exec(e);if(b)o[b[1]]=[+b[2],+b[3]]}if(Object.keys(o).length)m[k]={w:+a[1],h:+a[2],l:o}}return m};
 // linhas da aba Perfil que o jogo cria sozinho quando faltam: a explicação de cada uma e o valor de agora.
 // Novidade que só precisa de uma linha nova: basta pôr aqui, e ninguém precisa mexer na planilha
 const LINHASP={[MAIOR]:['Códigos das tarefas com Aumentar tamanho ligado, separados por vírgula.'],[AQP]:['Tarefas que ficam juntas no mapa: o formato e os códigos. Um ponto e vírgula separa um arquipélago do outro.'],
 [MAPAP]:['O lugar das ilhas que você arrumou no botão Reorganizar, um trecho para cada formato de tela. Vazio usa a arrumação automática.',()=>mapaT(MAPA.meu)],
-[CHAOP]:['O chão que você escolheu para cada ilha ou ilhota, como p02: dunas; t01: mangue. As opções são cor, sertao, dunas e mangue. Quem não aparece usa o chão automático.',()=>chaoT()]};
+[CHAOP]:['O chão que você escolheu para cada ilha ou ilhota, como p02: dunas; t01: mangue. As opções são cor, sertao, dunas e mangue. Quem não aparece usa o chão automático.',()=>chaoT()],
+[SONOP]:['Quantos minutos você leva para pegar no sono, de 0 a 30, de 5 em 5. A Caverna do sono usa esse tempo na conta.',()=>GS.lat]};
 // versão mínima do código da planilha (VERSAO, em planilha/Codigo.gs). Se a da pessoa for mais antiga, aparece o aviso
 const PRECISA=4,VERP='melpe-versao',AVIP='melpe-avisado';let aceita=false,gsNovo='';
 async function versaoP(){const c=pega(CON),g=pega(VERP);let v=g&&g.u===c.u?+g.v||0:0;
@@ -1335,6 +1338,7 @@ function tabelas(){const T={Projetos:{},Fases:{},Passos:{},Links:{},Tarefas:{},I
  {const v=baus.filter(q=>q.gd).map(idT).join(', ');if(v||base0?.Perfil?.[MAIOR])T.Perfil[MAIOR]={campo:MAIOR,valor:v}}
  {const v=[...new Set(baus.map(q=>q.aq).filter(Boolean))].map(a=>baus.filter(q=>q.aq===a)).filter(g=>g.length>1).map(g=>`${AQF[g[0].aqf]||AQF.h}: ${g.map(idT).join(', ')}`).join('; ');if(v||base0?.Perfil?.[AQP])T.Perfil[AQP]={campo:AQP,valor:v}}
  if(base0?.Perfil?.[CHAOP])T.Perfil[CHAOP]={campo:CHAOP,valor:chaoT()};
+ if(base0?.Perfil?.[SONOP])T.Perfil[SONOP]={campo:SONOP,valor:GS.lat};
  {const v=mapaT(MAPA.meu);if(base0?.Perfil?.[MAPAP])T.Perfil[MAPAP]={campo:MAPAP,valor:v}}
  if(aceita&&base0)for(const[k,[t,f]]of Object.entries(LINHASP))if(!base0.Perfil[k])T.Perfil[k]={campo:k,valor:T.Perfil[k]?.valor??f?.()??'','o que é':t};
  compras.forEach(o=>T.Lojinha[o.k]={item:o.k,nome:LOJA.find(q=>q.k===o.k)?.n||o.k,'comprado em':o.d,'em uso':!fora.includes(o.k)});
@@ -1362,6 +1366,7 @@ function poe(d){const s=v=>String(v??'').trim(),n=v=>+v||0,b=v=>v===true||/^(tru
   q.t=(is[sid]||[]).map(deLinha);{const c=s(r.convite),e=c.match(/^enviado:([0-9a-f]{40})$/),g=c.match(/^recebido:([\w-]+):([0-9a-f]{40})$/),w=c.match(/^notion:([0-9a-f]{32})$/);if(e)q.sh={cod:e[1]};if(g)q.sh={u:g[1],cod:g[2],rec:1};if(w)q.nt={p:w[1]};if(g||w){const k=(pega(COMP)||{})[sid];q.t=[];if(k){rem(q).id=k.id;q.cb=k.b;q.mr=k.mr;q.t=k.n.map(deLinha)}}
    if(e&&q.m&&!livro.has(`tarefa:${sid}:${q.m}`))reg(`tarefa:${sid}:${q.m}`,'tarefa',sid,q.n,VTAREFA)}return q});
  const pf={};for(const r of d.Perfil)pf[s(r.campo)]=r.valor;
+ GS.lat=sonoL(SONOP in pf?pf[SONOP]:pega('melpe-sono'));
  /* o mesmo vale para o chão das ilhas */chaoL(s(CHAOP in pf?pf[CHAOP]:pega('melpe-chao')));
  /* planilha antiga, sem a linha: a arrumação fica guardada só neste aparelho */MAPA.meu=MAPAP in pf?mapaL(s(pf[MAPAP])):pega('melpe-meu-mapa')||{};
  s(pf[AQP]).split(';').forEach((l,i)=>{const[f,c='']=l.split(':'),g=[...new Set(c.split(/[\s,]+/))].map(k=>baus.find(q=>q.sid===k&&!q.aq)).filter(Boolean).slice(0,MAXQ),e=Object.keys(AQF).find(k=>AQF[k].toLowerCase()===f.trim().toLowerCase());if(g.length>1)g.forEach(q=>{q.aq='a'+i;if(e&&e!=='h')q.aqf=e})});gi=Math.max(0,P.findIndex(q=>q.sid===s(pf['ilha dos gatos'])));if(P[gi].o||P[gi].falta)gi=VI()[0]??0;

@@ -131,6 +131,8 @@ O botão Reorganizar guarda o lugar das ilhas na linha `meu mapa`, um trecho par
 
 O chão escolhido para cada ilha ou ilhota (sertão, dunas, mangue ou o de sempre) fica na linha `chão das ilhas`, como `p02: dunas; t01: mangue`. Na ilhota compartilhada e na do Notion, o chão muda só o topo e a planta. Quem não aparece usa o chão automático: os ícones Pedra Furada, Toca das pinturas, Dunas e Manguezal já trazem o deles. Se a planilha não tem essa linha, a escolha fica só no aparelho.
 
+A Caverna do sono, no alto à esquerda do mapa, calcula ciclos de 1h30. Ela guarda só o último tempo para pegar no sono, em minutos, na linha `tempo para pegar no sono`.
+
 Regras que evitaram problemas:
 - **Colunas achadas pelo nome**, não pela posição. Dá para reordenar as colunas sem quebrar o app.
 - **O código da linha carrega o parentesco.** `p01f02s03` é o passo 3 da fase 2 do projeto 1.
