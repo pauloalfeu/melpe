@@ -133,6 +133,8 @@ O chão escolhido para cada ilha ou ilhota (sertão, dunas, mangue ou o de sempr
 
 A Caverna do sono, no alto à esquerda do mapa, calcula ciclos de 1h30. Ela guarda só o último tempo para pegar no sono, em minutos, na linha `tempo para pegar no sono`.
 
+O modo noturno fica na engrenagem do mapa, com Dia, Noite e Automático. No automático, a noite vai das 19h30 às 6h, pelo relógio do aparelho. A escolha fica só no aparelho (`localStorage`), não na planilha. `jogar/noite.js` decide a hora e liga a classe `nox`, e as cores da noite ficam no fim de `melpe.css`.
+
 Regras que evitaram problemas:
 - **Colunas achadas pelo nome**, não pela posição. Dá para reordenar as colunas sem quebrar o app.
 - **O código da linha carrega o parentesco.** `p01f02s03` é o passo 3 da fase 2 do projeto 1.
@@ -302,6 +304,7 @@ Comece me perguntando sobre as telas.
 | `jogar/melpe.js` e `melpe.css` | O jogo inteiro: telas, desenhos, regras e gravação |
 | `jogar/index.html` | A estrutura das telas e a tela de conectar |
 | `jogar/instalar.js` | O pedido para colocar na tela inicial |
+| `jogar/noite.js` | Dia, noite ou automático: roda antes do estilo |
 | `planilha/Codigo.gs` | O código que fica dentro da planilha |
 | `icones/` | O histórico dos ícones do app, com a data de cada um |
 | `pagina/` | Os prints e as fontes da apresentação e do tutorial |
