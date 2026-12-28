@@ -241,3 +241,4 @@ main[data-v=geral]>#geral{display:block}
 @media(max-height:690px){.nox .papel:not(#bau) .faixa{background:linear-gradient(var(--ceu),var(--ceu0) calc(var(--st) + 62px)),linear-gradient(color-mix(in srgb,var(--f) 24%,#42357c),color-mix(in srgb,var(--f) 12%,#3b2f70))}}
 .nox #gruta .modos button[aria-pressed=true],.nox #gres .bom{color:var(--no)}
 #rabre svg,#cfgg svg{stroke-width:2.1}.nox #rabre svg,.nox #cfgg svg{stroke-width:1.9}
+#geral .lin{padding:7px 0}#geral .lin .chave{min-width:0;width:66px;height:36px;min-height:0;padding:0;border-radius:18px;--d:4px;--b:#e3d6ea;--s:#c4b4d2}#geral .lin .chave[aria-checked=true]{--b:#5fb39a;--s:#35766a}.nox #geral .lin .chave{--b:#6d5fa3;--s:#30256a}.nox #geral .lin .chave[aria-checked=true]{--b:#5fb39a;--s:#2b5d53}
