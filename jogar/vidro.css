@@ -1,0 +1,77 @@
+/* Liquid Glass: tudo o que deixa o jogo com cara de vidro mora aqui. Carrega depois de melpe.css. */
+/* ===== Liquid Glass nas outras telas ===== */
+:root{--luz1:#fffffff2;--luz2:#ffffff59;--topo:#ffffff8f;--meio:#ffffff14;--pe:#ffffff4d;--forca:76%;--sombra:#33295c2b;--vcard:#fffaf0a8;--vlin:#33295c1c;--b1:#ffd9b8;--b2:#c9ecdf;--b3:#dccdf8;--b4:#c6e2f7}
+:root.nox{--luz1:#ffffff85;--luz2:#ffffff1f;--topo:#ffffff33;--meio:#ffffff08;--pe:#ffffff1a;--forca:78%;--sombra:#0d08294d;--vcard:#5a4a9c7a;--vlin:#ffffff1f;--b1:#7a4a86;--b2:#2f5f86;--b3:#5b47a6;--b4:#3a4fa0}
+/* o fundo ganha manchas de cor suaves, para o vidro ter o que mostrar */
+.papel:not(#gruta):not(.noite),#fase,#bau,.nox .papel:not(#gruta),.nox #fase,.nox #bau{background:radial-gradient(260px 240px at 6% 250px,var(--b1),#0000 72%) 0 0/100% 980px repeat-y,radial-gradient(300px 280px at 104% 470px,var(--b2),#0000 72%) 0 0/100% 980px repeat-y,radial-gradient(280px 260px at 0% 740px,var(--b4),#0000 72%) 0 0/100% 980px repeat-y,linear-gradient(#ffeedd,#f6e2ea 45%,#e8dcf4)}
+.nox .papel:not(#gruta),.nox #fase,.nox #bau{background:radial-gradient(260px 240px at 6% 250px,#7a4a8680,#0000 72%) 0 0/100% 980px repeat-y,radial-gradient(300px 280px at 104% 470px,#2f5f8699,#0000 72%) 0 0/100% 980px repeat-y,radial-gradient(280px 260px at 0% 740px,#5b47a699,#0000 72%) 0 0/100% 980px repeat-y,linear-gradient(#3b2f6b,#2a2154)}
+/* botões */
+main>section:not(#mapa) :is(.main,.back,.acao,.lin button:not(:disabled),#cfg,#bcfg,#fdur button,.modos button,.agrade button,.afig,#gmodo button),#barra .back,#rgr .acao,#avp :is(.main,.acao){background:linear-gradient(180deg,var(--topo),var(--meio) 46%,var(--meio) 62%,var(--pe)),color-mix(in srgb,var(--b) var(--forca),transparent);box-shadow:inset 0 0 0 1.2px var(--luz2),inset 0 2px 3px -1px var(--luz1),inset 0 -7px 12px -8px color-mix(in srgb,var(--s) 85%,transparent),0 5px 13px -3px var(--sombra),0 1px 3px var(--sombra);transition:transform .28s cubic-bezier(.3,1.7,.5,1),filter .2s}
+main>section:not(#mapa) :is(.main,.back,.acao,.lin button:not(:disabled),#cfg,#bcfg,#fdur button,.modos button,.agrade button,.afig,#gmodo button):active,#barra .back:active{transform:scale(.96);filter:brightness(1.08)}
+main>section:not(#mapa) :is(.main,.back,.acao,.lin button,#cfg,#bcfg),#barra .back,#avp :is(.main,.acao),#rgr .acao{border-radius:99px!important}
+:is(#fdur button,.modos button,.agrade button,.afig,#gmodo button){border-radius:20px!important}#gmodo svg{border-radius:13px}
+section:not(#mapa) .main:not(:disabled),#avp .main{--b:#6a58ae;--s:#3b2f6b;--forca:88%;--topo:#ffffff45;--meio:#ffffff05;--pe:#ffffff24;color:#fff;text-shadow:0 1px 2px #251c4a80}
+.nox section:not(#mapa) .main:not(:disabled),.nox #avp .main,#farol.noite #fcom{--b:#ffdc80;--s:#d58c3e;--forca:94%;--topo:#ffffff85;--pe:#ffffff40;color:#33295c;text-shadow:none}
+.main:disabled{--forca:60%;opacity:.86}
+section:not(#mapa) :is(#apagafim,#bsim){--b:#d2606b;--s:#8f3444;color:#fff}
+.lin button:disabled,.nox .lin button:disabled{background:var(--vlin);box-shadow:inset 0 0 0 1px var(--luz2)}
+.nox :is(.modos [aria-pressed=true],.agrade [aria-pressed=true],#fdur [aria-pressed=true],#gmodo [aria-pressed=true],.acao.nova,.acao[aria-pressed=true],.acs [aria-expanded=true]),.nox .lin button:not(.tem):not(.chave):not(:disabled){--forca:94%;--topo:#ffffff70}
+/* cartões */
+.card,.nox .card,#aprev,#sls{background:linear-gradient(160deg,#ffffff70,#ffffff1c 40%,#ffffff38),var(--vcard);border-radius:26px;box-shadow:inset 0 0 0 1.2px var(--luz2),inset 0 2px 3px -1px var(--luz1),inset 0 -2px 5px -2px var(--luz2),0 10px 26px -8px var(--sombra),0 1px 4px var(--sombra)}
+.nox .card,.nox #aprev,.nox #sls{background:linear-gradient(160deg,#ffffff21,#ffffff05 40%,#ffffff12),var(--vcard)}
+.card.previa{background:linear-gradient(#ffdcc0,#b9dfd3 50%,#74bdc4)}
+#cena,.nox #cena,#gcena,#fcena.card{border-radius:26px;box-shadow:0 0 0 1.4px var(--luz2),0 10px 26px -8px var(--sombra)}
+#fcena.card{background:linear-gradient(#ffc7ad,#ffe2c8 62%,#a6dad0 62.2%,#6fb8c1)}.noite #fcena.card,.nox #fcena.card{background:linear-gradient(#2a2160,#5b4a94 62%,#3f5f9a 62.2%,#2f4a85)}
+.step,.pf{background:none}:is(.lin,.step,.pf,.nt,.op,.lk,.zp li,#mano,#bisx,.zs){border-top-color:var(--vlin)!important}
+.sec,.nox .sec{background:linear-gradient(#ffffff66,#ffffff0f),color-mix(in srgb,#ffd2a1 62%,transparent);box-shadow:inset 0 0 0 1.2px var(--luz2),inset 0 1px 2px var(--luz1),0 4px 10px -4px var(--sombra);border-radius:18px}.nox .sec{background:linear-gradient(#ffffff24,#ffffff08),#b07a9c4d}
+.aviso,.nox .aviso{background:linear-gradient(#ffffff73,#ffffff14),color-mix(in srgb,#ffdf94 72%,transparent);border-radius:20px;box-shadow:inset 0 0 0 1.2px var(--luz2),0 5px 14px -6px var(--sombra)}.nox .aviso{background:linear-gradient(#ffffff1f,#ffffff08),#8a6fae66}
+.feito,.nox .feito{border-radius:99px;padding-left:12px;background:linear-gradient(var(--topo),var(--meio) 50%,var(--pe)),color-mix(in srgb,#ffe08f 84%,transparent);box-shadow:inset 0 0 0 1.2px var(--luz2),inset 0 2px 3px -1px var(--luz1),0 5px 13px -3px var(--sombra)}.feito.ok{background:linear-gradient(var(--topo),var(--meio) 50%,var(--pe)),color-mix(in srgb,#b9e6d2 88%,transparent)}.nox .feito{background:linear-gradient(var(--topo),var(--meio) 50%,var(--pe)),#7565b3cc}.nox .feito.ok{background:linear-gradient(var(--topo),var(--meio) 50%,var(--pe)),#3f8573d9}
+.grade button{border-radius:18px;background:linear-gradient(#ffffff80,#ffffff24);box-shadow:inset 0 0 0 1px var(--luz2),0 3px 8px -4px var(--sombra)}.nox .grade button{background:linear-gradient(#ffffff2b,#ffffff0d)}.grade [aria-pressed=true]{background:#ffe7a8;box-shadow:inset 0 0 0 3px #e0a03f}.nox .grade [aria-pressed=true]{background:#7a69b5;box-shadow:inset 0 0 0 3px #ffe08a}
+#mtab,.nox #mtab{border-radius:99px;background:var(--vlin);box-shadow:inset 0 1px 4px var(--sombra),inset 0 0 0 1px var(--luz2)}#mtab button{border-radius:99px}#mtab [aria-pressed=true]{background:linear-gradient(#fffffff0,#ffffff9e);box-shadow:inset 0 0 0 1px var(--luz1),0 4px 10px -3px var(--sombra)}.nox #mtab [aria-pressed=true]{background:linear-gradient(#ffffff40,#ffffff1c),#7565b3;box-shadow:inset 0 0 0 1px var(--luz2),0 4px 10px -3px var(--sombra)}
+#gres li{border-radius:20px;background:linear-gradient(#ffffff2e,#ffffff0d);box-shadow:inset 0 0 0 1.2px #ffffff2b,inset 0 2px 3px -1px #ffffff80,0 6px 14px -5px #0d082966}#gres .bom{background:linear-gradient(#ffffff85,#ffffff0a 50%,#ffffff40),#ffdc80;box-shadow:inset 0 2px 3px -1px #fff,0 6px 14px -5px #0d082966}
+#gruta,#farol.noite{--luz1:#ffffff85;--luz2:#ffffff1f;--sombra:#0d08294d}
+/* campos e marcadores */
+:is(input[type=text],input[type=email],input[type=url],textarea,select),#ghora{border-width:1.5px;border-radius:17px;background-color:#ffffff9e;border-color:#ffffffe0;box-shadow:inset 0 2px 5px #33295c24,0 0 0 1px #33295c17}.nox :is(input[type=text],input[type=email],input[type=url],textarea,select),.nox #ghora{background-color:#1f175080;border-color:#ffffff38;box-shadow:inset 0 2px 6px #0d082966}
+#ntt{background-color:#fffdf6a8}#ntx{background-color:#fffdf6a8}.nox #ntt,.nox #ntx{background-color:#1f175080}
+[type=checkbox]:not(:checked),[type=radio]:not(:checked){background:linear-gradient(#ffffffd9,#ffffff80);box-shadow:inset 0 1px 3px #33295c2e,0 1px 2px var(--sombra)}.nox [type=checkbox]:not(:checked),.nox [type=radio]:not(:checked){background:#1f175073}[type=checkbox]:checked{box-shadow:inset 0 2px 3px -1px #ffffffb3,0 2px 5px -1px #35766a99}
+/* cabeçalhos: sem o degrau, com um fio de luz embaixo */
+.faixa,.nox .faixa,.nox #tf,#farol.noite .faixa,.nox #farol.noite .faixa,#gruta .faixa,.nox #gruta .faixa,#tf{border-radius:0 0 30px 30px;box-shadow:inset 0 -1.4px 0 var(--luz2),inset 0 -8px 14px -10px var(--luz1),0 8px 20px -8px var(--sombra)}
+#barra,#barra.noite,.nox #barra,.nox #barra.noite{border-radius:0 0 26px 26px;background:linear-gradient(var(--ceu),var(--ceu0) calc(var(--st) + 16px)),linear-gradient(#ffffff3d,#ffffff0f),color-mix(in srgb,var(--f) 62%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 -1.4px 0 var(--luz2),0 8px 20px -8px var(--sombra)}.nox #barra,#barra.noite,.nox #barra.noite{background:linear-gradient(var(--ceu),var(--ceu0) calc(var(--st) + 16px)),#4a3c8ab8}
+/* barra de ações: solta do fundo, como a do mapa */
+.doca,#bdoc,.nox .doca,.nox #bdoc{bottom:calc(var(--tec,0px) + var(--sm) + 8px);margin:auto -10px calc(var(--sm) + 8px);padding:10px 12px 8px;border-radius:28px;background:linear-gradient(#ffffff75,#ffffff14 50%,#ffffff3d),color-mix(in srgb,#9fd0f2 70%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 0 0 1.3px var(--luz2),inset 0 2px 3px -1px var(--luz1),0 10px 26px -6px var(--sombra),0 1px 4px var(--sombra)}
+.nox .doca,.nox #bdoc{background:linear-gradient(#ffffff2b,#ffffff08 50%,#ffffff17),#3f57a0b8}
+#tdoc,.nox #tdoc{width:calc(100% - 20px);max-width:444px;margin:auto auto calc(var(--sm) + 8px)}.doca .main{margin-bottom:9px}
+@media(min-width:700px){#bdoc,#fdoc{margin-inline:auto!important;width:100%;max-width:640px;padding-inline:14px!important}#tdoc,.nox #tdoc{max-width:640px;margin-inline:auto;padding-inline:14px!important}}
+/* aviso rápido e caixa de novidade */
+#toast{border-radius:99px;background:linear-gradient(#ffffff4d,#ffffff0a 50%,#ffffff26),color-mix(in srgb,var(--b) 86%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);box-shadow:inset 0 0 0 1.3px #ffffff59,inset 0 2px 3px -1px #fffc,0 12px 26px -6px #251c4a66}
+#avp{border-radius:32px;background:linear-gradient(160deg,#ffffff8c,#ffffff24),color-mix(in srgb,var(--papel) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1.3px var(--luz2),0 24px 50px #251c4a66}.nox #avp{background:linear-gradient(160deg,#ffffff1f,#ffffff05),color-mix(in srgb,var(--papel) 84%,transparent)}
+@media(prefers-reduced-transparency:reduce){:root{--forca:97%;--vcard:#fffaf0}:root.nox{--forca:97%;--vcard:#43367a}}
+/* nas telas que são sempre escuras, os botões claros não podem ficar acinzentados */
+html:not(.nox) #gruta :is(.back,.acao,.modos button),html:not(.nox) #farol.noite :is(.back,.acao){--forca:93%;--topo:#ffffff85;--pe:#ffffff40}
+/* ===== Liquid Glass na tela do mapa, com os tons pastéis ===== */
+#mapa{--luz1:#fffffff2;--luz2:#ffffff30;--topo:#ffffff8f;--meio:#ffffff14;--pe:#ffffff4d;--forca:66%;--sombra:#33295c33}
+.nox #mapa{--luz1:#ffffffb8;--luz2:#ffffff1c;--topo:#ffffff3d;--meio:#ffffff08;--pe:#ffffff1f;--forca:62%;--sombra:#0d08294d}
+#mapa :is(.f,#seguir,#card,#cabre),#menu::before{background:linear-gradient(180deg,var(--topo),var(--meio) 46%,var(--meio) 62%,var(--pe)),color-mix(in srgb,var(--b) var(--forca),transparent);-webkit-backdrop-filter:blur(8px) saturate(1.5);backdrop-filter:blur(8px) saturate(1.5);box-shadow:inset 0 2px 3px -1px var(--luz1),inset 0 -2px 4px -1px var(--luz2),inset 0 -7px 12px -8px color-mix(in srgb,var(--s) 80%,transparent),0 6px 16px -3px var(--sombra),0 1px 3px var(--sombra)}
+/* o fio de luz da borda: forte em dois cantos, quase some nos outros */
+#mapa :is(.f,#card)::before,#mapa #seguir::before,#menu::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;background:linear-gradient(135deg,var(--luz1),var(--luz2) 32%,var(--luz2) 66%,var(--luz1));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#mapa :is(.f,#seguir,#cabre){border-radius:99px;transition:transform .28s cubic-bezier(.3,1.7,.5,1),filter .2s}
+#mapa :is(.f,#seguir,#cabre):active{transform:scale(.95);filter:brightness(1.12)}
+#mapa .f{height:35px;padding:0 14px 0 11px}#mapa :is(#rabre,#cfgg){width:44px;padding:0}#mapa #onde{padding-left:14px}
+#mapa #seguir{position:relative;overflow:hidden}
+#mapa #seguir,#mapa #cabre{--b:#6a58ae;--s:#3b2f6b;--forca:78%;--topo:#ffffff4a;--meio:#ffffff05;--pe:#ffffff24;color:#fff;text-shadow:0 1px 2px #251c4a80}
+#mapa #criar{--b:#ffe08f;--s:#e0a94f;--forca:84%}#mapa #crialista{--b:#ffbfae;--s:#d97f70;--forca:84%}#mapa #onde{--b:#d9c6f7;--s:#9a80cf;--forca:80%}#mapa #rok{--b:#6a58ae;--forca:84%;--topo:#ffffff4a}
+.nox #mapa :is(#seguir,#cabre,#rok){--b:#ffdc80;--s:#d58c3e;--forca:93%;--topo:#ffffff85;--pe:#ffffff40;color:#33295c;text-shadow:none}
+.nox #mapa #criar{--b:#ffdc80;--forca:92%;--topo:#ffffff70}.nox #mapa #crialista{--b:#f7a894;--forca:92%;--topo:#ffffff66}.nox #mapa #onde{--b:#8874d0}.nox #mapa :is(#rabre,#cfgg,#zoom,#rdes,#rauto){--b:#6d5cb8}
+/* barra de baixo: uma cápsula solta, com o mapa passando por trás */
+#mapa #menu{--b:#fff0dc;--s:#d9b69c;--forca:70%;background:none;box-shadow:none;overflow:visible;border-radius:0;padding:0 20px calc(var(--sm) + 9px);isolation:isolate}
+#menu::before,#menu::after{content:'';position:absolute;inset:0 14px calc(var(--sm) + 9px);border-radius:32px;max-width:452px;margin-inline:auto}#menu::before{z-index:-1}
+.nox #mapa #menu{--b:#3d3180;--s:#1c1440;--forca:62%}
+#mapa #menu button{padding:4px 0 3px;font-size:14px;line-height:1.1;font-weight:500;max-width:146px;border-radius:26px;margin:4px 0;transition:transform .28s cubic-bezier(.3,1.7,.5,1),background .2s}#mapa #menu button::before{display:none}#mapa #menu button:active{transform:scale(.94);background:#ffffff45}#mapa #selo{top:2px}
+#mapa #card{--b:#fff0da;--s:#d9b69c;--forca:72%;position:relative;border-radius:28px;-webkit-backdrop-filter:blur(12px) saturate(1.7);backdrop-filter:blur(12px) saturate(1.7)}.nox #mapa #card{--b:#43367a;--s:#1c1440;--forca:76%}
+#mapa #mini{border-radius:20px;opacity:.94;box-shadow:0 0 0 1.3px var(--luz1),0 0 0 5px color-mix(in srgb,var(--creme) 45%,transparent),0 8px 18px var(--sombra)}#mapa #mini.off{opacity:0}
+@media(prefers-reduced-transparency:reduce){#mapa{--forca:96%}.nox #mapa{--forca:96%}}
+/* telas que ficam fora do jogo: conectar, espera e instalar */
+:is(#conecta,#abre,#instala) :is(.main,.acao){background:linear-gradient(180deg,var(--topo),var(--meio) 46%,var(--meio) 62%,var(--pe)),color-mix(in srgb,var(--b) var(--forca),transparent);box-shadow:inset 0 0 0 1.2px var(--luz2),inset 0 2px 3px -1px var(--luz1),inset 0 -7px 12px -8px color-mix(in srgb,var(--s) 85%,transparent),0 5px 13px -3px var(--sombra),0 1px 3px var(--sombra);border-radius:99px}
+:is(#conecta,#abre,#instala) .main:not(:disabled){--b:#6a58ae;--s:#3b2f6b;--forca:88%;--topo:#ffffff45;--meio:#ffffff05;--pe:#ffffff24;color:#fff;text-shadow:0 1px 2px #251c4a80}
+.nox :is(#conecta,#abre,#instala) .main:not(:disabled){--b:#ffdc80;--s:#d58c3e;--forca:94%;--topo:#ffffff85;--pe:#ffffff40;color:#33295c;text-shadow:none}
+#instala .card{--vcard:#fff7ecf2}.nox #instala .card{--vcard:#43367af2}

@@ -304,6 +304,7 @@ Comece me perguntando sobre as telas.
 | `jogar/melpe.js` e `melpe.css` | O jogo inteiro: telas, desenhos, regras e gravação |
 | `jogar/index.html` | A estrutura das telas e a tela de conectar |
 | `jogar/instalar.js` | O pedido para colocar na tela inicial |
+| `jogar/vidro.css` | O visual de vidro (Liquid Glass). Sem este arquivo, o jogo volta aos botões com degrau |
 | `jogar/noite.js` | Dia, noite ou automático: roda antes do estilo |
 | `planilha/Codigo.gs` | O código que fica dentro da planilha |
 | `icones/` | O histórico dos ícones do app, com a data de cada um |
