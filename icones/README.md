@@ -7,6 +7,12 @@ O ícone em uso é o que está em `jogar/` (`icone-180.png`, `icone-192.png` e `
 | <img src="2026-12-27-caderno/icone-192.png" width="96" alt="O Perseu e a Mel, um caderno branco atrás e o nome Melpe"> | [Caderno](2026-12-27-caderno/) | 27/12/2026 | hoje |
 | <img src="2026-12-26-farol/icone-192.png" width="96" alt="O Perseu e a Mel na frente de uma ilha com um farol"> | [Farol](2026-12-26-farol/) | 26/12/2026 | 27/12/2026 |
 
+## Ícone da guia do navegador
+
+<img src="../jogar/guia.svg" width="96" alt="Só as carinhas do Perseu e da Mel, com o fundo transparente">
+
+A guia usa outro desenho, só com as carinhas e o fundo transparente, porque ali o espaço é muito pequeno. Os arquivos são `jogar/guia.svg` e `jogar/guia-48.png`. Em uso desde 27/12/2026.
+
 ## Propostas guardadas
 
 Desenhos prontos que ainda não foram usados. A pasta de cada um tem os três tamanhos do app, uma versão grande e o desenho em SVG.
@@ -20,7 +26,7 @@ Desenhos prontos que ainda não foram usados. A pasta de cada um tem os três ta
 
 1. Crie uma pasta aqui com a data e o nome, e coloque nela o ícone novo nos três tamanhos.
 2. Copie os três arquivos para `jogar/`, por cima dos antigos.
-3. Aumente o número depois de `?v=` em `index.html`, `tutorial/index.html`, `jogar/index.html` e `jogar/manifest.webmanifest`. Sem isso, os navegadores continuam mostrando o antigo.
+3. Aumente o número depois de `?v=` em `index.html`, `jogar/index.html` e `jogar/manifest.webmanifest`. Sem isso, os navegadores continuam mostrando o antigo.
 4. Atualize a tabela acima.
 
 No iPhone, quem já tem o app na tela inicial continua com o ícone antigo até apagar e adicionar de novo.
