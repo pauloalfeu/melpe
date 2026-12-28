@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="jogar/icone-192.png" width="110" alt="Ícone do Melpe: o Perseu e a Mel na frente de uma ilha com um farol">
+<img src="jogar/icone-192.png" width="110" alt="Ícone do Melpe: o Perseu e a Mel na frente de um caderno">
 
 # Melpe
 
@@ -303,6 +303,7 @@ Comece me perguntando sobre as telas.
 | `jogar/index.html` | A estrutura das telas e a tela de conectar |
 | `jogar/instalar.js` | O pedido para colocar na tela inicial |
 | `planilha/Codigo.gs` | O código que fica dentro da planilha |
+| `icones/` | O histórico dos ícones do app, com a data de cada um |
 | `pagina/` | Os prints e as fontes da apresentação e do tutorial |
 
 Os arquivos de `jogar/` são os que rodam de verdade, sem etapa de montagem. Para testar uma mudança no computador, rode `python3 -m http.server` na pasta do projeto e abra `localhost:8000/jogar/`.
