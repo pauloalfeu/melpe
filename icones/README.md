@@ -4,7 +4,8 @@ O ícone em uso é o que está em `jogar/` (`icone-180.png`, `icone-192.png` e `
 
 | Ícone | Nome | Em uso desde | Até |
 | --- | --- | --- | --- |
-| <img src="2026-12-27-caderno-sem-nome/icone-192.png" width="96" alt="O Perseu e a Mel com um caderno branco atrás"> | [Caderno sem o nome](2026-12-27-caderno-sem-nome/) | 27/12/2026 | hoje |
+| <img src="2026-12-30-caderno-traco-fino/icone-192.png" width="96" alt="O Perseu e a Mel com traço fino e um caderno branco atrás"> | [Caderno com traço fino](2026-12-30-caderno-traco-fino/) | 30/12/2026 | hoje |
+| <img src="2026-12-27-caderno-sem-nome/icone-192.png" width="96" alt="O Perseu e a Mel com um caderno branco atrás"> | [Caderno sem o nome](2026-12-27-caderno-sem-nome/) | 27/12/2026 | 30/12/2026 |
 | <img src="2026-12-27-caderno/icone-192.png" width="96" alt="O Perseu e a Mel, um caderno branco atrás e o nome Melpe"> | [Caderno com o nome](2026-12-27-caderno/) | 27/12/2026 | 27/12/2026 |
 | <img src="2026-12-26-farol/icone-192.png" width="96" alt="O Perseu e a Mel na frente de uma ilha com um farol"> | [Farol](2026-12-26-farol/) | 26/12/2026 | 27/12/2026 |
 
