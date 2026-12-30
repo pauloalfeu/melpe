@@ -14,7 +14,7 @@ O ícone em uso é o que está em `jogar/` (`icone-180.png`, `icone-192.png` e `
 
 <img src="../jogar/guia.svg" width="96" alt="Só as carinhas do Perseu e da Mel, com o fundo transparente">
 
-A guia usa outro desenho, só com as carinhas e o fundo transparente, porque ali o espaço é muito pequeno. Os arquivos são `jogar/guia.svg` e `jogar/guia-48.png`. Em uso desde 27/12/2026.
+A guia usa outro desenho, só com as carinhas e o fundo transparente, porque ali o espaço é muito pequeno. Os arquivos são `jogar/guia.svg` e `jogar/guia-48.png`. O desenho com os rostos tirados das fotos está em uso desde 30/12/2026. O anterior, usado de 27/12/2026 a 30/12/2026, está em [guia-2026-12-27](guia-2026-12-27/).
 
 ## Propostas guardadas
 
